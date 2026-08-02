@@ -1,6 +1,6 @@
 # API Hardening Checklist
 
-**Version:** 1.0.0
+**Version:** 1.1.0
 
 **Status:** Mandatory
 
@@ -12,7 +12,7 @@
 
 This document is the standard operating procedure for bringing an already-implemented domain's API surface to production readiness.
 
-It applies to a domain whose web/business logic already exists — this is verification and hardening of existing implementation, not new feature design. It was established by two hardening slices (Identity API Auth, Occasion API) and is expected to keep improving as more domains go through it. Update this document directly as new patterns or anti-patterns are discovered — no ADR required (see the Stability Model).
+It applies to a domain whose web/business logic already exists — this is verification and hardening of existing implementation, not new feature design. It was established by three hardening slices (Identity API Auth, Occasion API, People API) and is expected to keep improving as more domains go through it. Update this document directly as new patterns or anti-patterns are discovered — no ADR required (see the Stability Model).
 
 ---
 
@@ -44,13 +44,13 @@ One test per endpoint at minimum: happy path, one authorization-denied path, one
 Auth enforced on every route? Public (unauthenticated) endpoints rate-limited? No secrets or tokens logged?
 
 ## 4. Authorization Review
-Does every mutating action route through a Policy? Flag any raw `abort(403)` or manual `can()` check that bypasses `Gate::authorize()` or a FormRequest's `authorize()` method — see Known Anti-Patterns.
+Does every mutating action route through a Policy? Flag any raw `abort(403)` or manual `can()` check that bypasses `Gate::authorize()` or a FormRequest's `authorize()` method — see Known Anti-Patterns. Also check the opposite direction: does any route require `auth:sanctum` when its own FormRequest's `authorize()` (or the equivalent web route) establishes that the action needs no authentication at all? A token-based "no permission gate applies here" action (e.g., responding to something via an unguessable token) gated behind Sanctum forces an unnecessary account signup — see Known Anti-Patterns.
 
 ## 5. Validation Review
 Request-shape validation belongs in FormRequests. Business-rule validation (state machines, cross-field rules) belongs in the Service layer. Flag anything in the wrong layer.
 
 ## 6. API Contract Verification
-Success responses use `ApiResponse::success()`. Error responses are asserted against real HTTP calls, not assumed to match the global handler.
+Success responses use `ApiResponse::success()`. Error responses are asserted against real HTTP calls, not assumed to match the global handler. Check for read coverage, not just mutation coverage: a domain can have a complete set of create/update/delete endpoints and no way to *read* the resulting state at all — see Known Anti-Patterns.
 
 ## 7. Performance Observations
 Note unbounded queries, but only fix them if the collection is actually unbounded in practice. A user's own Occasions is not the same risk profile as a public vendor listing — don't paginate away a non-problem.
@@ -76,6 +76,9 @@ Found at least once in every domain audited so far — check for these specifica
 - **Raw `abort(403)` / `abort(404)` in a controller** instead of `Gate::authorize()` or a FormRequest's `authorize()`. Produces a generic `HTTP_ERROR` envelope instead of the semantic `FORBIDDEN` / `NOT_FOUND` code every other action gets from the global handler.
 - **Returning a model straight from `::create()` when any column relies on a database-level default.** The in-memory object doesn't reflect that default — only the database row does. This is silent under the web flow (which usually redirects or re-fetches on the next request) and fatal under the API flow (which serializes the same-request object immediately). Refresh the model after `create()` if any field is left to a DB default.
 - **No API test coverage despite a mature `routes-api.php`.** A domain can be fully correct on the web path and still be broken on the API path. Never infer API correctness from web test coverage.
+- **Mutation-only API surface.** A domain can wire up every write endpoint (create, update, delete) and never add a way to read the result back via API — because the web controller's Inertia page already renders that data, so nobody noticed the API had no equivalent. Check explicitly for a list/show endpoint per resource; a mobile client cannot render a UI it cannot query.
+- **A route requires `auth:sanctum` that shouldn't.** The mirror image of the missing-auth anti-pattern: if a FormRequest's `authorize()` unconditionally returns `true` with a comment explaining that "the token/credential is the authorization," and the equivalent web route is deliberately outside the `auth` middleware group, the API route copying the domain's *other* routes into a blanket `auth:sanctum` group by default is a bug, not a safe default. Check each route's auth requirement against what its own FormRequest and web counterpart actually say, not against the pattern of the routes around it.
+- **List/collection API Resources exposing a bearer credential.** If a model has a field that acts as a secret (an invitation token, a reset token, an API key), a Resource used for a *list* endpoint anyone with read access can call must omit it — even if the equivalent web page already exposes it via raw Eloquent serialization. Building the API version is a chance to not carry a pre-existing web-side leak forward; flag the web-side instance as a separate, existing finding rather than silently fixing unrelated code in the same commit.
 
 ---
 
