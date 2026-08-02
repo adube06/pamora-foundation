@@ -1,6 +1,6 @@
 # API Hardening Checklist
 
-**Version:** 1.2.0
+**Version:** 1.3.0
 
 **Status:** Mandatory
 
@@ -12,7 +12,9 @@
 
 This document is the standard operating procedure for bringing an already-implemented domain's API surface to production readiness.
 
-It applies to a domain whose web/business logic already exists — this is verification and hardening of existing implementation, not new feature design. It was established by four hardening slices (Identity API Auth, Occasion API, People API, Planning API) and is expected to keep improving as more domains go through it. Update this document directly as new patterns or anti-patterns are discovered — no ADR required (see the Stability Model).
+It applies to a domain whose web/business logic already exists — this is verification and hardening of existing implementation, not new feature design. It was established by five hardening slices (Identity API Auth, Occasion API, People API, Planning API, Finance API) and is expected to keep improving as more domains go through it. Update this document directly as new patterns or anti-patterns are discovered — no ADR required (see the Stability Model).
+
+**The Finance slice found this process's first Critical-severity finding**: a read endpoint (`PledgeController::index()`) with *no* authorization check at all — not a wrong check, not a bypassed one, just absent, while every sibling read action in the same domain checked something. Treat deliverable 4 (Authorization Review) as the highest-stakes item in this list, not a formality — verify every single read action has a check, not just that the checks present are the right kind.
 
 ---
 
@@ -45,6 +47,8 @@ Auth enforced on every route? Public (unauthenticated) endpoints rate-limited? N
 
 ## 4. Authorization Review
 Does every mutating action route through a Policy? Flag any raw `abort(403)` or manual `can()` check that bypasses `Gate::authorize()` or a FormRequest's `authorize()` method — see Known Anti-Patterns. Also check the opposite direction: does any route require `auth:sanctum` when its own FormRequest's `authorize()` (or the equivalent web route) establishes that the action needs no authentication at all? A token-based "no permission gate applies here" action (e.g., responding to something via an unguessable token) gated behind Sanctum forces an unnecessary account signup — see Known Anti-Patterns.
+
+**Before anything else, build a checklist of every read action (`index`/`show`) in the domain and confirm each one has an authorization check present at all** — not just that the check is the right one. A domain with five list/show endpoints where four check `can('view', ...)` and one checks nothing is not "4/5 correct," it's an unauthenticated-read vulnerability sitting next to four correct examples that make it easy to assume the pattern holds everywhere. This was this process's first Critical-severity finding (Finance's `PledgeController::index()`) — treat it as the standing reason this sub-check exists, not a one-off.
 
 ## 5. Validation Review
 Request-shape validation belongs in FormRequests. Business-rule validation (state machines, cross-field rules) belongs in the Service layer. Flag anything in the wrong layer.
@@ -81,6 +85,8 @@ Found at least once in every domain audited so far — check for these specifica
 - **List/collection API Resources exposing a bearer credential.** If a model has a field that acts as a secret (an invitation token, a reset token, an API key), a Resource used for a *list* endpoint anyone with read access can call must omit it — even if the equivalent web page already exposes it via raw Eloquent serialization. Building the API version is a chance to not carry a pre-existing web-side leak forward; flag the web-side instance as a separate, existing finding rather than silently fixing unrelated code in the same commit.
 - **A list endpoint doesn't eager-load a relation its own Resource depends on.** If a Resource uses `whenLoaded('relation')` for a field, and the controller's list query never calls `->with('relation')`, that field silently vanishes from every item in the response — no error, no 500, just missing data. Compare the API `index()` query's eager-loads against what the web equivalent loads for the same Resource; a mismatch here is a silent data-completeness regression, not a crash, so it won't show up unless a test explicitly asserts the field's presence.
 - **One create-service in a domain skips the `*Created` event its siblings all dispatch.** Not always visible from the PRD (whose Domain Events list is often illustrative, not exhaustive) — visible by comparing the domain's own create-services against each other. One outlier with no event means that action has no audit trail at all while everything else in the same domain does.
+- **A read action has no authorization check at all — not a wrong one, none.** More severe than the `abort(403)` anti-pattern above, and easy to miss for the same reason: when four of five list/show actions in a domain correctly check `can('view', ...)`, it's natural to assume the fifth does too. It doesn't get caught by "is this the right check" review — it's caught by "does a check exist here" review, which means walking every read action explicitly rather than pattern-matching across the file. This was the first Critical-severity finding in this process (Finance's `PledgeController::index()` — any authenticated user could read any occasion's pledges, PII included).
+- **A nested/child resource is write-only even though its parent is readable.** A domain can correctly expose `GET /parents/{parent}` while a Resource used by that endpoint omits a child relation entirely (no `whenLoaded()` key for it) and the controller never eager-loads it — so the child (e.g., Budget Items under a Budget's Categories) is creatable via its own `POST` endpoint but permanently unreachable for reading. Distinct from the plain "mutation-only API surface" anti-pattern above: here the *parent* resource has full read coverage, which makes the child's absence easy to miss unless you specifically check whether every entity with a `store()` action also has a path back to being read.
 
 ---
 
@@ -88,7 +94,7 @@ Found at least once in every domain audited so far — check for these specifica
 
 Use these — do not rebuild a domain-specific equivalent.
 
-- `App\Domains\Shared\Presentation\Http\ApiResponse::success($data, $status)` — the success envelope for every API controller action.
+- `App\Domains\Shared\Presentation\Http\ApiResponse::success($data, $status, $meta)` — the success envelope for every API controller action. `$meta` is optional and only appears in the response when passed — use it for response-level context that isn't part of `data` itself (e.g. a computed summary alongside a list).
 - `bootstrap/app.php`'s exception renderer — the error envelope for every `api/*` request. Extend it there if a new exception type needs a specific error code; don't build per-domain error handling.
 - `App\Domains\Shared\Infrastructure\ActivityLog\AuditLogSubscriber` — register new domain events here; don't build a parallel audit mechanism.
 
