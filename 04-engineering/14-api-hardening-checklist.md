@@ -1,6 +1,6 @@
 # API Hardening Checklist
 
-**Version:** 1.1.0
+**Version:** 1.2.0
 
 **Status:** Mandatory
 
@@ -12,7 +12,7 @@
 
 This document is the standard operating procedure for bringing an already-implemented domain's API surface to production readiness.
 
-It applies to a domain whose web/business logic already exists — this is verification and hardening of existing implementation, not new feature design. It was established by three hardening slices (Identity API Auth, Occasion API, People API) and is expected to keep improving as more domains go through it. Update this document directly as new patterns or anti-patterns are discovered — no ADR required (see the Stability Model).
+It applies to a domain whose web/business logic already exists — this is verification and hardening of existing implementation, not new feature design. It was established by four hardening slices (Identity API Auth, Occasion API, People API, Planning API) and is expected to keep improving as more domains go through it. Update this document directly as new patterns or anti-patterns are discovered — no ADR required (see the Stability Model).
 
 ---
 
@@ -59,7 +59,7 @@ Note unbounded queries, but only fix them if the collection is actually unbounde
 Actually trigger a 403, a 404, and a 422 through the real endpoint and assert the JSON shape. Don't trust that the global exception handler covers a case without observing it happen — pre-existing controller code can produce exceptions the handler wasn't written against (see Known Anti-Patterns).
 
 ## 9. Audit Log Verification
-For each domain event the PRD names, assert an `ActivityLog` row exists after triggering it via the API — not just via web. The web path and the API path can diverge in ways that silently skip event dispatch.
+For each domain event the PRD names, assert an `ActivityLog` row exists after triggering it via the API — not just via web. The web path and the API path can diverge in ways that silently skip event dispatch. Don't stop at the PRD's own Domain Events list, though — it's frequently illustrative ("events such as...") rather than exhaustive. Cross-check every create-service against its siblings in the same domain: if four of five creation actions dispatch a `*Created` event and one doesn't, that's a gap the PRD's wording won't surface — see Known Anti-Patterns.
 
 ## 10. Documentation Impact Review
 Does anything found here contradict a Frozen or Controlled Foundation document? If yes, stop and follow the Constitution's governance process (ADR for Frozen, flagged update for Controlled). Otherwise, no Foundation change is required — the test suite is the API's living contract until OpenAPI generation exists (see Known Platform Gaps).
@@ -79,6 +79,8 @@ Found at least once in every domain audited so far — check for these specifica
 - **Mutation-only API surface.** A domain can wire up every write endpoint (create, update, delete) and never add a way to read the result back via API — because the web controller's Inertia page already renders that data, so nobody noticed the API had no equivalent. Check explicitly for a list/show endpoint per resource; a mobile client cannot render a UI it cannot query.
 - **A route requires `auth:sanctum` that shouldn't.** The mirror image of the missing-auth anti-pattern: if a FormRequest's `authorize()` unconditionally returns `true` with a comment explaining that "the token/credential is the authorization," and the equivalent web route is deliberately outside the `auth` middleware group, the API route copying the domain's *other* routes into a blanket `auth:sanctum` group by default is a bug, not a safe default. Check each route's auth requirement against what its own FormRequest and web counterpart actually say, not against the pattern of the routes around it.
 - **List/collection API Resources exposing a bearer credential.** If a model has a field that acts as a secret (an invitation token, a reset token, an API key), a Resource used for a *list* endpoint anyone with read access can call must omit it — even if the equivalent web page already exposes it via raw Eloquent serialization. Building the API version is a chance to not carry a pre-existing web-side leak forward; flag the web-side instance as a separate, existing finding rather than silently fixing unrelated code in the same commit.
+- **A list endpoint doesn't eager-load a relation its own Resource depends on.** If a Resource uses `whenLoaded('relation')` for a field, and the controller's list query never calls `->with('relation')`, that field silently vanishes from every item in the response — no error, no 500, just missing data. Compare the API `index()` query's eager-loads against what the web equivalent loads for the same Resource; a mismatch here is a silent data-completeness regression, not a crash, so it won't show up unless a test explicitly asserts the field's presence.
+- **One create-service in a domain skips the `*Created` event its siblings all dispatch.** Not always visible from the PRD (whose Domain Events list is often illustrative, not exhaustive) — visible by comparing the domain's own create-services against each other. One outlier with no event means that action has no audit trail at all while everything else in the same domain does.
 
 ---
 
