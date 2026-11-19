@@ -1,6 +1,6 @@
 # Communication Domain PRD
 
-**Version:** 1.0.0
+**Version:** 1.1.0
 
 **Status:** Approved
 
@@ -184,6 +184,12 @@ Users may review historical Announcements and Notifications they are authorized 
 ## FR-005 — Manage Preferences
 
 Users may enable or disable supported notification channels where applicable.
+
+---
+
+## FR-006 — Guest Messaging
+
+Committees send each guest their card, thank contributors and remind those who pledged — by SMS first, then WhatsApp with SMS fallback — using editable templates with placeholders, within quiet hours, a daily cap, opt-outs and message credits; every message is tracked in the Delivery Log ([ADR-037](../../06-decisions/ADR-037-guest-messaging-card-delivery.md)). Prices, allowances, caps and default templates are Business Console settings ([ADR-038](../../06-decisions/ADR-038-business-console.md)).
 
 ---
 

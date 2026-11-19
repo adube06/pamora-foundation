@@ -33,7 +33,7 @@ Domain-prefixed naming is used consistently — not entity-prefixed — because 
 
 # Permission Scope
 
-Two scopes exist, and every permission belongs to exactly one:
+Three scopes exist, and every permission belongs to exactly one:
 
 ## Occasion-Scoped
 
@@ -42,6 +42,10 @@ Granted through an `OccasionMember` record (see ADR-002, ADR-009). Applies only 
 ## Platform-Scoped
 
 Granted to a platform Administrator, independent of any single Occasion (Admin Portal). Used for cross-Occasion operations: user management, vendor approval, platform-wide reporting.
+
+## Vendor-Scoped
+
+Granted through a `VendorMember` record (see ADR-032), by the member's vendor role. Applies only within one Vendor business. Used for everything a vendor and its team do to run that business.
 
 ---
 
@@ -68,6 +72,8 @@ Granted to a platform Administrator, independent of any single Occasion (Admin P
 | `people.assign_responsibility` | Assign a responsibility to an OccasionMember | Occasion |
 | `people.manage_permissions` | Change an OccasionMember's permissions | Occasion |
 | `people.view_members` | View the Occasion's member list | Occasion |
+| `people.manage_cards` | Issue, edit, send and revoke Guest Cards ([ADR-028](../06-decisions/ADR-028-guest-cards-and-entry-check-in.md)) | Occasion |
+| `people.check_in_guests` | Check guests in at the entrance by Guest Card ([ADR-028](../06-decisions/ADR-028-guest-cards-and-entry-check-in.md)) | Occasion |
 
 ## Planning
 
@@ -97,15 +103,24 @@ Granted to a platform Administrator, independent of any single Occasion (Admin P
 
 | Permission | Description | Scope |
 | --- | --- | --- |
-| `marketplace.manage_vendor_profile` | Create or edit a Vendor's business profile | Platform (Vendor owner) |
-| `marketplace.publish_service` | Publish or edit a Service | Platform (Vendor owner) |
-| `marketplace.manage_inventory` | Manage Rental Item inventory | Platform (Vendor owner) |
-| `marketplace.manage_availability` | Update a Vendor's availability calendar | Platform (Vendor owner) |
-| `marketplace.request_quotation` | Request a Quotation from a Vendor | Occasion (Host) |
-| `marketplace.submit_quotation` | Submit a Quotation | Platform (Vendor owner) |
-| `marketplace.confirm_booking` | Confirm a Booking | Occasion (Host) / Platform (Vendor) |
+| `marketplace.register_vendor` | Register a new Vendor business (becoming its Owner) | Platform (any authenticated user) |
+| `marketplace.manage_vendor_profile` | Edit a Vendor's business profile, locations and portfolio | Vendor |
+| `marketplace.publish_service` | Create, edit and publish catalog items, packages, menus and price rules | Vendor |
+| `marketplace.manage_inventory` | Manage Rental Item stock and its movements | Vendor |
+| `marketplace.manage_availability` | Manage resources, slots, manual blocks and external bookings | Vendor |
+| `marketplace.manage_terms` | Edit the Vendor's terms (deposit, cancellation, outside vendors, hours) | Vendor |
+| `marketplace.submit_quotation` | Respond to Booking Requests and submit Quotations | Vendor |
+| `marketplace.manage_bookings` | Accept change orders, cancel bookings and assign crew | Vendor |
+| `marketplace.record_vendor_payment` | Record or confirm payments against a Booking | Vendor |
+| `marketplace.view_vendor_finances` | View the Vendor's payments, balances and income reports | Vendor |
+| `marketplace.manage_customers` | View and edit the Vendor's customer records | Vendor |
+| `marketplace.manage_team` | Invite, change and remove Vendor Members | Vendor |
+| `marketplace.respond_review` | Respond to a Review (future) | Vendor |
+| `marketplace.request_quotation` | Create Booking Requests, place Holds and propose change orders | Occasion |
+| `marketplace.confirm_booking` | Accept a Quotation on behalf of the Occasion, confirming the Booking | Occasion |
 | `marketplace.leave_review` | Leave a Review on a completed Booking | Occasion (verified customer) |
-| `marketplace.respond_review` | Respond to a Review (future) | Platform (Vendor owner) |
+
+Vendor roles (ADR-032) grant: **Owner** — all Vendor-scoped permissions; **Manager** — all except `manage_team`, `manage_terms` and `record_vendor_payment`; **Cashier** — `record_vendor_payment`, `view_vendor_finances`; **Staff** — none (sees only bookings assigned to them, without prices).
 
 ## Communication
 
@@ -152,6 +167,11 @@ Not Occasion-scoped. Granted only to platform Administrators (Admin Portal, see 
 | `admin.approve_vendor` | Approve a Vendor application (Release 1.1) |
 | `admin.view_reports` | View platform-wide reports |
 | `admin.view_audit_logs` | View audit logs |
+| `admin.manage_integrations` | Super admins only — configure Email, SMS, AI and (when allowed) Payment providers and their credentials ([ADR-034](../06-decisions/ADR-034-integration-settings.md)) |
+| `admin.manage_platform_settings` | Super admins only — change Business Console prices, offers, features and rules, such as card and message prices, request response time and hold limits ([ADR-034](../06-decisions/ADR-034-integration-settings.md), [ADR-038](../06-decisions/ADR-038-business-console.md)) |
+| `admin.manage_templates` | Any Administrator — edit default message templates and card designs in the Business Console, and view the business dashboard ([ADR-038 §7](../06-decisions/ADR-038-business-console.md)) |
+
+A **super admin** is an Administrator explicitly designated as such. Every Administrator may see whether integrations are on and healthy; only super admins may change them.
 
 ---
 

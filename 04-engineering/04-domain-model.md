@@ -141,6 +141,7 @@ Manage everyone participating in an Occasion.
 * Guest
 * Invitation
 * RSVP
+* Guest Card and Check-In — an invitee's personal entry card, which does not require a User account ([ADR-028](../06-decisions/ADR-028-guest-cards-and-entry-check-in.md))
 * Participant Roles
 
 ---
@@ -177,6 +178,7 @@ Coordinate execution of the Occasion.
 * Checklist
 * Timeline
 * Milestone
+* Vendor Need — what the Occasion must arrange from a vendor, following Marketplace events ([ADR-035](../06-decisions/ADR-035-occasion-vendor-needs.md))
 * Calendar Event
 
 ---
@@ -236,9 +238,12 @@ Manage Vendor discovery and bookings.
 
 * Vendor
 * Vendor Profile
-* Service
-* Rental Item
-* Booking
+* Vendor Member — a User's membership of a Vendor business, with a vendor role ([ADR-032](../06-decisions/ADR-032-vendor-business-teams.md))
+* Location and Bookable Resource — spaces, talent, crews and stock, booked by slot or day ([ADR-031](../06-decisions/ADR-031-availability-by-resource-slot-and-stock.md))
+* Service (including Packages and Menus) and Rental Item, priced by the price builder ([ADR-029](../06-decisions/ADR-029-vendor-catalog-and-price-builder.md))
+* Vendor Terms and Vendor Payment Accounts ([ADR-029 §6](../06-decisions/ADR-029-vendor-catalog-and-price-builder.md))
+* Booking Request, Quotation, Hold, Booking, Change Order and Booking Payment ([ADR-030](../06-decisions/ADR-030-requests-quotations-holds-and-bookings.md))
+* Vendor Customer
 * Availability
 * Review
 
@@ -246,7 +251,8 @@ Manage Vendor discovery and bookings.
 
 ## Responsibilities
 
-* Vendor onboarding
+* Vendor onboarding and vendor teams
+* Catalog and price calculation
 * Booking lifecycle
 * Availability
 * Pricing

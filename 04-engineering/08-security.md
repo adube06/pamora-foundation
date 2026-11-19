@@ -103,7 +103,7 @@ Secrets include:
 Rules:
 
 * Never commit secrets to Git.
-* Store secrets in environment or managed secret stores.
+* Store secrets in environment, managed secret stores, or the encrypted Integration Settings store governed by [ADR-034](../06-decisions/ADR-034-integration-settings.md) (encrypted with a dedicated key, write-only, changed only by super admins).
 * Rotate credentials periodically.
 * Remove unused credentials promptly.
 

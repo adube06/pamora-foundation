@@ -236,6 +236,8 @@ Bookings may only be requested from approved Vendors.
 
 Bookings cannot overlap when the Vendor has marked the same resource as unavailable.
 
+No hold, accepted booking or confirmed booking may exceed a Bookable Resource's capacity for its slot or date ([ADR-031](../06-decisions/ADR-031-availability-by-resource-slot-and-stock.md)).
+
 ---
 
 ### BR-026
@@ -247,6 +249,54 @@ Only completed Bookings may receive Reviews.
 ### BR-027
 
 A Review may only be submitted by a verified customer of that Booking.
+
+---
+
+### BR-041
+
+A catalog estimate is never binding. Only a submitted Quotation commits a Vendor to a price ([ADR-029](../06-decisions/ADR-029-vendor-catalog-and-price-builder.md)).
+
+---
+
+### BR-042
+
+A submitted Quotation is immutable; a revision is a new version that supersedes it ([ADR-030](../06-decisions/ADR-030-requests-quotations-holds-and-bookings.md)).
+
+---
+
+### BR-043
+
+A Booking keeps the lines and terms of the Quotation it was accepted from. Later catalog or terms changes never alter an existing Booking; only accepted Change Orders do ([ADR-030](../06-decisions/ADR-030-requests-quotations-holds-and-bookings.md)).
+
+---
+
+### BR-044
+
+Accepting a Quotation on behalf of an Occasion requires `marketplace.confirm_booking` in that Occasion ([ADR-030](../06-decisions/ADR-030-requests-quotations-holds-and-bookings.md)).
+
+---
+
+### BR-045
+
+Cancellation and postponement amounts are calculated from the Booking's terms snapshot, never from the Vendor's current terms ([ADR-030](../06-decisions/ADR-030-requests-quotations-holds-and-bookings.md)).
+
+---
+
+### BR-046
+
+Every vendor-side action is authorized through a Vendor Member's permissions, never through vendor ownership alone ([ADR-032](../06-decisions/ADR-032-vendor-business-teams.md)).
+
+---
+
+### BR-047
+
+A Booking Request may not select an item without one of the items it requires from the same Vendor. Quotations written by the Vendor are not checked ([ADR-029 §6](../06-decisions/ADR-029-vendor-catalog-and-price-builder.md)).
+
+---
+
+### BR-048
+
+A Vendor's payment accounts are shown only to the host side of that Vendor's agreed Bookings ([ADR-029 §6](../06-decisions/ADR-029-vendor-catalog-and-price-builder.md)).
 
 ---
 

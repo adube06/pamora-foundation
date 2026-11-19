@@ -1,6 +1,6 @@
 # Marketplace Domain PRD
 
-**Version:** 1.0.0
+**Version:** 1.3.0
 
 **Status:** Approved
 
@@ -178,6 +178,36 @@ Requested
 
 ---
 
+## Vendor Member
+
+A User's membership of a Vendor business, with a vendor role (Owner, Manager, Cashier, Staff). See [ADR-032](../../06-decisions/ADR-032-vendor-business-teams.md).
+
+---
+
+## Location and Bookable Resource
+
+A Vendor's Locations hold Bookable Resources: Spaces (halls, gardens, rooms), Talent (a named person), Crews and Stock. Spaces and Talent are booked by vendor-defined slots, Crews per date, Stock by days. See [ADR-031](../../06-decisions/ADR-031-availability-by-resource-slot-and-stock.md).
+
+---
+
+## Catalog, Price Rules and Terms
+
+Services (including Packages and Menus) and Rental Items are priced by a unit, a base price or "price on request", price rules (day, slot, season, guest band, quantity band, resource), minimums, inclusions, choice groups, add-ons and offers. Vendor Terms hold deposit, balance, cancellation, postponement, outside-vendor, hours and permit rules. See [ADR-029](../../06-decisions/ADR-029-vendor-catalog-and-price-builder.md).
+
+---
+
+## Booking Request, Hold, Change Order and Booking Payment
+
+A Booking Request carries an Occasion's event brief to one vendor (direct) or up to five (broadcast). A Hold reserves quoted resources temporarily. A Change Order alters an accepted Booking. A Booking Payment records a deposit, balance or refund against a Booking's payment schedule. Quotations are itemised and snapshot the Vendor Terms. See [ADR-030](../../06-decisions/ADR-030-requests-quotations-holds-and-bookings.md).
+
+---
+
+## Vendor Customer
+
+A Vendor's record of a client, from Pamora bookings or external bookings, visible only to that Vendor's team. See [ADR-033](../../06-decisions/ADR-033-pamora-business-vendor-app.md).
+
+---
+
 ## Review
 
 Represents customer feedback.
@@ -195,6 +225,8 @@ Reviews become part of the Vendor reputation.
 Businesses may apply to become Vendors.
 
 Applications require administrative approval before public listing.
+
+Businesses find the way in from a public "List your business" page, from the login page, or by choosing "I run an event business" at sign-up, which leads straight to registering the business. While pending, a vendor may build its catalog; the owner is notified when the business is approved or not. After login, someone who only runs a business lands in it; someone who also belongs to occasions lands in their occasions and switches from the header.
 
 ---
 
@@ -252,6 +284,60 @@ Reviews become immutable after publication unless moderated.
 
 ---
 
+## FR-009 — Build the Catalog
+
+Vendors build their own catalog from category templates using the price builder (ADR-029), preview the price a host would see for a given date, slot and guest count, and publish when ready. Prices that vary by hall and day are entered as a grid; dishes may be marked free; an item may require one of the vendor's other items (ADR-029 §6). Everything a package or menu includes carries a vendor category, so hosts see it grouped and a booking settles every category it includes (ADR-036 §1–2).
+
+---
+
+## FR-010 — Manage Terms
+
+Vendors define default terms and per-item overrides: deposit, balance deadline, cancellation schedule, postponement, outside-vendor policy per category (not allowed, approved partners only, allowed with a fee — per event, guest, crate or bottle — or allowed; ADR-036 §3), hours and permit. Vendors keep the bank and mobile-money accounts hosts pay into; hosts see them on an agreed booking.
+
+---
+
+## FR-011 — Manage Resources and Availability
+
+Vendors define locations, resources and slots, block dates, and record external bookings so that availability is complete (ADR-031).
+
+---
+
+## FR-012 — Discover and Estimate
+
+Hosts search by date, slot, guest count, area, category and budget, see only available and eligible vendors, and build an itemised estimate from a vendor's catalog. Results show the price for the occasion's date (the cheapest hall that fits), hall + food for venues that cater, and offers; they can be sorted by price and filtered by budget and by whether the host may bring their own caterer or decorator. Once a venue is booked, a category it restricts shows only the venue's own items (and its approved partners), and requests to excluded vendors are refused (ADR-036 §4). A vendor's page shows hall prices as a grid with the host's day highlighted and menus side by side (ADR-029 §6).
+
+---
+
+## FR-013 — Send Booking Requests
+
+Hosts send a Booking Request directly to one vendor or broadcast to up to five eligible vendors. A request to a venue whose rules clash with vendors already arranged must be acknowledged, and the venue sees the clash (ADR-036 §5). Vendors respond with a quotation or decline before the response deadline.
+
+---
+
+## FR-014 — Hold, Approve and Accept
+
+Hosts place time-limited Holds on quotations, submit quotations for committee approval, and members with `marketplace.confirm_booking` accept them, accepting the vendor's terms.
+
+---
+
+## FR-015 — Payments, Changes and Cancellation
+
+Bookings carry a payment schedule; deposit and balance payments are recorded by one side and confirmed by the other. Either side proposes Change Orders. Cancellation and postponement amounts are calculated from the booking's terms snapshot.
+
+---
+
+## FR-016 — Vendor Teams
+
+Vendor Owners invite members with vendor roles; Staff see only bookings assigned to them, without prices.
+
+---
+
+## FR-017 — Pamora Business
+
+Vendors run their business from the Pamora Business app and the vendor web dashboard: home, requests, calendar, bookings, customers, money, inventory, team, catalog, reputation and a shareable public page (ADR-033). Every vendor setup page — profile, resources, the full item editor with price grid, rental items, terms with partners and the shop preview — works on the phone as on the web (ADR-036 §7).
+
+---
+
 # 6. Availability Management
 
 Every Vendor maintains an availability calendar.
@@ -265,6 +351,8 @@ Availability must account for:
 * Public holidays (future)
 
 Availability checks occur before booking confirmation.
+
+Availability is held per Bookable Resource and slot, day or quantity, and the same check guards search, holds, acceptance and confirmation ([ADR-031](../../06-decisions/ADR-031-availability-by-resource-slot-and-stock.md)).
 
 ---
 
@@ -296,6 +384,14 @@ The Marketplace Domain emits:
 * BookingConfirmed
 * BookingCompleted
 * ReviewPublished
+* BookingRequestSent
+* BookingRequestDeclined
+* HoldPlaced
+* HoldReleased
+* QuotationAccepted
+* ChangeOrderAccepted
+* BookingPaymentRecorded
+* BookingCancelled
 
 ---
 
@@ -332,22 +428,24 @@ Insights Domain
 
 # 10. Permissions
 
-Vendor capabilities include:
+Vendor capabilities are granted by vendor role through Vendor Membership (ADR-032) and include:
 
-* Manage Profile
-* Publish Services
-* Manage Inventory
+* Manage Profile and Team
+* Build the Catalog and Terms
+* Manage Inventory and Availability
 * Submit Quotations
-* Confirm Bookings
-* Manage Availability
+* Manage Bookings and record payments
+* View finances and customers
 * Respond to Reviews (future)
 
 Host capabilities include:
 
 * Browse Vendors
-* Request Quotations
-* Confirm Bookings
+* Send Booking Requests and place Holds
+* Accept Quotations (committee permission)
 * Leave Reviews
+
+The enforceable strings are in the [Permission Catalog](../09-permission-catalog.md).
 
 ---
 
@@ -380,11 +478,10 @@ The Marketplace succeeds when:
 
 Potential capabilities:
 
-* Dynamic pricing
-* Instant booking
-* Package bundles
-* Vendor teams
+* Instant booking (vendor opt-in)
 * AI vendor recommendations
+* AI-drafted catalogs from photographed price lists (vendor publishes)
+* Multi-vendor bundles across businesses
 * Route planning
 * Contract generation
 * Escrow payments
@@ -442,6 +539,8 @@ This allows for:
 * Inventory management.
 
 This is the foundation that makes the Marketplace a Vendor Operating System rather than a business directory. See [ADR-005](../../06-decisions/ADR-005-marketplace-architecture.md).
+
+ADR-029 to ADR-033 build on it: the catalog and price builder, the request–quotation–hold–booking flow, resource-level availability, vendor teams, and the Pamora Business app.
 
 ---
 

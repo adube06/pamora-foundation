@@ -1,6 +1,6 @@
 # Integrations Domain PRD
 
-**Version:** 1.0.0
+**Version:** 1.1.0
 
 **Status:** Approved
 
@@ -185,6 +185,8 @@ External credentials shall be stored securely.
 
 Credentials must never be hardcoded in source code.
 
+Credentials are held in the server environment or in the encrypted Integration Settings store, are write-only once saved, and may be changed only by super admins ([ADR-034](../../06-decisions/ADR-034-integration-settings.md)).
+
 ---
 
 ## FR-005 — Health Monitoring
@@ -193,6 +195,14 @@ Integration health shall be monitored continuously.
 
 Failures should be visible to administrators.
 
+Each channel records its last success and last failure and offers a test send from the admin page ([ADR-034](../../06-decisions/ADR-034-integration-settings.md)).
+
+
+---
+
+## FR-006 — Business Console Settings
+
+Prices, offers, feature switches, booking timings and default templates are typed, bounded settings changed by administrators with a reason, an impact preview, an optional schedule and an undo, never repricing what customers already agreed to; promises to guests and hosts are locked floors ([ADR-038](../../06-decisions/ADR-038-business-console.md)).
 ---
 
 # 6. Domain Events

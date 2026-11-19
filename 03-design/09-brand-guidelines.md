@@ -102,14 +102,18 @@ No other visual elements should enter this area.
 
 # Logo Variants
 
+The logo is the **wordmark** "Pamora", set in Outfit Regular, whose "o" is the **flower**: a teal eight-part gear holding eight gold (#F2C14E) dots. Letters and gear are Brand Primary (#0B5563).
+
 Supported variants:
 
-* Full color
-* Monochrome
-* White
-* Icon-only (where appropriate)
+* **Full color (primary)** — teal wordmark, gold dots. The default on light backgrounds.
+* **White (secondary)** — white wordmark, gold dots. For teal, dark, or photo backgrounds.
+* **Monochrome** — the whole logo in Brand Primary, for single-color uses such as stamps and embossing.
+* **Icon-only** — the flower alone, wherever the wordmark does not fit: app launcher icons, favicons, small avatars.
 
-Use the appropriate version based on the background and available space.
+Use the appropriate version based on the background and available space. Because the wordmark already spells the name, never set "Pamora" as text beside it.
+
+The designer's master files are kept in `resources/brand/source/`. Every logo file the products use (`resources/brand/`, `public/brand/`, the app's `brand_logo_path.dart`, launcher icons and favicons) is generated from them with the letters converted to outlines, so the logo never depends on the Outfit font being installed.
 
 ---
 
@@ -283,9 +287,17 @@ Terminology changes require documentation updates.
 
 # Localization
 
-Brand tone should remain consistent across supported languages.
+Pamora speaks **Swahili first, English second** (ADR-039). Swahili is the default wherever a person's choice is unknown; English is one tap away through the language switch on every page.
 
-Translations should prioritize clarity over literal wording.
+Brand tone should remain consistent across supported languages: warm, respectful and plain in both. Funerals are never "celebrated" in either language.
+
+Translations should prioritize clarity over literal wording, and always use the approved Swahili term from the Glossary for a business word.
+
+* Money is written `TSh 150,000` in both languages.
+* Dates follow the reader's language: *19 Novemba 2026* / *19 November 2026*.
+* Times use the standard clock (`09:30`, East Africa Time) in both languages, never Swahili time.
+* Layouts are checked in Swahili, which often runs 20–30% longer than English.
+* The logo and the name "Pamora" are never translated.
 
 ---
 

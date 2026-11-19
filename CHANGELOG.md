@@ -166,3 +166,174 @@ Closes the remaining four audit findings and formally releases the Foundation. S
 ### Foundation status
 
 All 15 findings from the architectural audit are now resolved or explicitly and durably documented (#13 via ADR-027). The Foundation has moved from well-structured documentation to an internally consistent, governed architecture repository: no known contradictions between Frozen documents, canonical terminology throughout, every foundational commitment traceable to an ADR. Primary effort moves to `pamora-app`.
+
+---
+
+## [2.1.0] — 2026-10-24
+
+Implementation-discovered change: digital entry cards, already promised by Product Scope §3 and Journey 4, could not be built on the account-bound membership model.
+
+### Added
+
+* **ADR-028 — Guest Cards and Entry Check-In** (`06-decisions/ADR-028-guest-cards-and-entry-check-in.md`). Guest Card becomes a People-domain entity that needs no User account; cards admit a fixed number of people through an unguessable token/QR; check-in is restricted and audit-logged; delivery uses the host's own WhatsApp/SMS in V1.0; Free and Premium card plans, with Premium activated manually until payments arrive.
+* Permission Catalog: `people.manage_cards`, `people.check_in_guests`.
+
+### Changed
+
+* Domain Model — People now lists Guest Card and Check-In.
+* ADR-028 amended (same release, before any rollout): §6 Free/Premium plans replaced by per-card billing with a per-occasion price snapshot and manual payment recording; new §7 contribution tiers that issue and upgrade cards from received contributions; new §8 card designs from templates or uploaded artwork.
+
+
+---
+
+## [2.2.0] — 2026-10-25
+
+Implementation-discovered change before Release 1.1: price lists from four Dar es Salaam venues (multi-hall, single-hall, day/night slots, per-person menus, packages that include items from other categories, conditional refunds) and from solo MCs, DJs, decorators and rental businesses could not be represented by a fixed/custom Service and a single-price Quotation.
+
+### Added
+
+* **ADR-029 — Vendor Catalog and Price Builder.** Vendors build their own catalog; every priced item uses the same parts (unit, base price or price on request, price rules, minimums, inclusions, choice groups, add-ons, offers); structured Vendor Terms; deterministic estimates; categories become data, launching with six.
+* **ADR-030 — Requests, Quotations, Holds and Bookings.** Direct and broadcast Booking Requests with response deadlines; itemised, immutable Quotations that snapshot terms; time-limited Holds; committee acceptance; payment schedules; Change Orders; cancellation from the snapshot; outside-vendor checks; cross-domain events.
+* **ADR-031 — Availability by Resource, Slot and Stock.** Locations and Bookable Resources (Space, Talent, Crew, Stock); vendor-defined slots; one locked occupancy check including external bookings.
+* **ADR-032 — Vendor Business Teams.** Vendor Member with Owner, Manager, Cashier and Staff roles.
+* **ADR-033 — Pamora Business.** A separate vendor app from the same Flutter codebase on the same Identity account, plus a vendor web dashboard.
+* Business Rules BR-041 to BR-046.
+* Permission Catalog: a Vendor scope, and `marketplace.register_vendor`, `marketplace.manage_terms`, `marketplace.manage_bookings`, `marketplace.record_vendor_payment`, `marketplace.view_vendor_finances`, `marketplace.manage_customers`, `marketplace.manage_team`.
+
+### Changed
+
+* Permission Catalog — vendor-side Marketplace permissions move from "Platform (Vendor owner)" to Vendor scope, granted by vendor role.
+* BR-025 — defined against Bookable Resource capacity.
+* Domain Model — Marketplace owns Vendor Member, Location, Bookable Resource, Vendor Terms, Booking Request, Hold, Change Order, Booking Payment and Vendor Customer.
+* Marketplace PRD 1.1.0 — new entities, FR-009 to FR-017, events, permissions; "Dynamic pricing", "Package bundles" and "Vendor teams" removed from Future Enhancements as now decided.
+* Release Plan — Release 1.1 launch market (Dar es Salaam, six categories), deliverables and four delivery phases.
+
+---
+
+## [2.3.0] — 2026-10-25
+
+Release 1.1 phases 1 and 2 built. Clarifications found while building the booking flow.
+
+### Changed
+
+* ADR-030 — new §10 "Clarifications made while building it": accepting a quotation closes its request and turns the others down; a vendor who cancels refunds everything paid; deposit kept when there are no cancellation rules; zero-deposit bookings confirm at acceptance; refunds are not expenses; Coordinators may request quotations; single-price and itemised records stay apart.
+* ADR-031 — a Rental Item's own quantity is its Stock resource; a service linked to several resources of one kind lets the host choose.
+* Release Plan — Release 1.1 status line.
+
+---
+
+## [2.4.0] — 2026-10-25
+
+Release 1.1 phase 3 built: the Pamora Business app.
+
+### Changed
+
+* Release Plan — Release 1.1 status line: phase 3 built; push notifications, the iOS Business target and customer notes are still open.
+
+---
+
+## [2.5.0] — 2026-10-25
+
+Price lists the way vendors print them, and the way hosts compare them.
+
+### Changed
+
+* ADR-029 — new §6: complimentary dishes, "requires" rules, vendor payment accounts, outside-vendor fee units, price grids, and the date-aware price, hall + food total, offer badges, sort and filters hosts see in search.
+* Marketplace PRD 1.2.0 — FR-009, FR-010 and FR-012 extended accordingly.
+* Business Rules — BR-047 (requires rules) and BR-048 (who sees payment accounts).
+* Domain Model — Vendor Payment Accounts.
+* Release Plan — Release 1.1 status line records ADR-029 §6 as built.
+
+---
+
+## [2.6.0] — 2026-10-25
+
+### Changed
+
+* Marketplace PRD 1.2.1 — FR-001 describes how businesses find their way in (public business page, sign-up choice, approval notices) and where users land after login.
+
+---
+
+## [2.7.0] — 2026-10-25
+
+Integration settings managed by super admins.
+
+### Added
+
+* ADR-034 — Integration Settings Managed by Super Admins (Accepted).
+
+### Changed
+
+* Security Standards — Secrets Management allows the encrypted Integration Settings store (ADR-034).
+* ADR-016 — clarification that ADR-034 settings changes are not manual production changes.
+* Permission Catalog — `admin.manage_integrations`, `admin.manage_platform_settings` and the super admin designation.
+* Integrations PRD — FR-004 and FR-005 reference ADR-034.
+
+---
+
+## [2.8.0] — 2026-10-26
+
+### Changed
+
+* ADR-030 §10 — booking costs are planned and spent per vendor category; cancellation adjusts the plan; booking tasks complete and cancel with the booking.
+
+### Added
+
+* ADR-035 — Occasion Vendor Needs (Accepted).
+* Planning PRD 1.1.0 — FR-008 Vendor Needs.
+* Domain Model — Vendor Need in Planning.
+
+---
+
+## [2.9.0] — 2026-11-02
+
+### Added
+
+* ADR-036 — Venue Packages Decide the House Categories (Accepted).
+
+### Changed
+
+* ADR-029 §2, §4 — inclusions carry a vendor category; outside-vendor policy gains `partners_only`.
+* ADR-030 §8 — an excluded vendor is refused rather than acknowledged; clashes with a venue's rules are acknowledged instead.
+* ADR-035 §1, §6 — need status `included`; a booked venue's rules decide a need's suggestions.
+* Marketplace PRD 1.3.0 — FR-009, FR-010, FR-012, FR-013, FR-017.
+* Planning PRD 1.2.0 — FR-008 included needs and venue-first ordering.
+
+---
+
+## [2.10.0] — 2026-11-03
+
+### Added
+
+* ADR-037 — Guest Messaging: Card Delivery, Thank-Yous and Pledge Reminders (Accepted).
+* ADR-038 — The Business Console (Accepted).
+* Communication PRD 1.1.0 — FR-006 Guest Messaging.
+* Integrations PRD 1.1.0 — FR-006 Business Console Settings.
+* Permission Catalog — `admin.manage_templates`; `admin.manage_platform_settings` covers the Business Console.
+
+### Changed
+
+* ADR-028 §5–6 — cards are delivered by Pamora; a card's price includes its delivery.
+* ADR-034 §9 — platform settings are realised as the Business Console.
+
+---
+
+## [2.11.0] — 2026-11-18
+
+### Changed
+
+* Brand Guidelines: the new Pamora logo — the Outfit wordmark with the flower (teal gear, eight gold dots) as its "o". Full color is primary, white is secondary, and the flower alone is the icon-only variant for launcher icons and favicons. The designer's master files live in `resources/brand/source/`, and all product logo files are generated from them with outlined letters.
+
+---
+
+## [2.12.0] — 2026-11-19
+
+### Added
+
+* ADR-039 — Swahili and English: Swahili First (Accepted). Pamora is offered in Swahili and English with Swahili as the default; messages reach each person in their own language; one approved Swahili glossary; a missing translation fails the build. The mobile apps are translated straight after the web app.
+* Glossary 1.1.0 — Swahili Terms (proposed terms, pending native-speaker approval). Glossary is Frozen; this addition is made under ADR-039 §6.
+
+### Changed
+
+* Identity PRD 1.1.0 — Preferred Language is Swahili or English (Swahili by default); set at sign-up (FR-001), changeable any time and used for the person's emails and notifications (FR-005).
+* Brand Guidelines — Localization: Swahili first; money, date and time formats; layouts checked in Swahili.

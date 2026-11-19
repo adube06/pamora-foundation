@@ -1,6 +1,6 @@
 # Identity Domain PRD
 
-**Version:** 1.0.0
+**Version:** 1.1.0
 
 **Status:** Approved
 
@@ -72,7 +72,7 @@ Required attributes:
 * Full Name
 * Email (optional depending on region)
 * Phone Number
-* Preferred Language
+* Preferred Language — Swahili (`sw`) or English (`en`); Swahili by default (ADR-039)
 * Time Zone
 * Profile Photo
 * Account Status
@@ -117,6 +117,7 @@ Acceptance Criteria:
 * Identity created.
 * Verification initiated where required.
 * Audit log generated.
+* Preferred Language set from the language the person used while signing up (Swahili if they never chose one) — ADR-039 §3.
 
 ---
 
@@ -150,6 +151,8 @@ Password reset tokens must expire automatically.
 ## FR-005 — Manage Profile
 
 Users may update personal information without affecting business records.
+
+Users may change their Preferred Language at any time. It applies on every device, on the web and in the apps, and decides the language of the emails, notifications and push messages they receive (ADR-039 §3, §5). Messages already queued keep the language they were written in.
 
 ---
 
@@ -329,3 +332,4 @@ See [ADR-009](../../06-decisions/ADR-009-identity-separate-from-membership.md).
 * Business Rules
 * Engineering Playbook
 * Security Standards
+* ADR-039 — Swahili and English: Swahili First

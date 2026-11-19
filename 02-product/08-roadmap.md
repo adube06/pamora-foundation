@@ -119,19 +119,34 @@ Early adopters.
 
 Connect Hosts with Vendors.
 
+### Launch Market
+
+Dar es Salaam, with six categories: Venue, Catering, Decoration, MC, DJ & Sound, Rentals. Further categories are enabled as data (ADR-029).
+
 ### Deliverables
 
-* Vendor profiles
-* Vendor services
-* Quotation requests
-* Quotations
-* Booking workflow
+* Vendor profiles, locations and teams (ADR-032)
+* Vendor catalog and price builder: services, packages, menus, rental items, price rules, offers and terms (ADR-029)
+* Bookable resources and availability by slot and stock, including external bookings (ADR-031)
+* Booking requests (direct and broadcast), itemised quotations, holds, committee acceptance, bookings, change orders and manual payment recording (ADR-030)
+* Pamora Business vendor app and vendor web dashboard (ADR-033)
 * Reviews
+
+### Delivery Phases
+
+Status (2026-10-25): phases 1–3 built. Pamora Business runs as the `business` Android flavor of the mobile app (home, requests and quote builder, calendar, bookings, money, customers, price-list quick edits, staff, terms); the web vendor area has matching Money and Customers pages. Still open for Release 1.1: push notifications (vendors get in-app and email alerts for now), the iOS Business target, and per-customer notes. The full price builder stays web-only by design. Price lists the way vendors print them (ADR-029 §6) are built: hall × day price tables, free dishes, "booked only with" rules, payment accounts shown on agreed bookings, corkage units and a Drinks & Bar category; hosts see the price for their date, hall + food, offers, menu comparisons, and can sort by price, set a budget and filter by bringing their own caterer or decorator.
+
+1. **Catalog** — vendor registration and teams, locations, resources, catalog and price builder, terms, category templates, vendor web dashboard, public vendor page.
+2. **Booking flow** — host discovery and estimates, booking requests, quotations, holds, acceptance, bookings, payment schedules, change orders, cancellation calculation, cross-domain events (Finance, Planning, Communication).
+3. **Pamora Business** — the vendor mobile app: home, requests, calendar, bookings, customers, money, inventory, team, reputation.
+4. **Hardening** — reputation signals, vendor verification levels, analytics, load testing of availability under concurrent holds.
 
 ### Success Indicators
 
 * First successful vendor booking.
 * Vendor onboarding process validated.
+* Vendors in every launch category active in Dar es Salaam.
+* Median vendor response time to a booking request under 24 hours.
 
 ---
 

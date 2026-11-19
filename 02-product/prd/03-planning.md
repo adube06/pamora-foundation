@@ -1,6 +1,6 @@
 # Planning Domain PRD
 
-**Version:** 1.0.0
+**Version:** 1.2.0
 
 **Status:** Approved
 
@@ -206,6 +206,12 @@ Planning activities may be scheduled on the Occasion timeline.
 Authorized users may reopen completed Tasks.
 
 All reopen actions must be logged.
+
+---
+
+## FR-008 — Vendor Needs
+
+Each Occasion lists what it needs from vendors, starting from its type's defaults ([ADR-035](../../06-decisions/ADR-035-occasion-vendor-needs.md)). Each need has an "Arrange …" task that shows the best Pamora vendors and is completed automatically when the need is booked or arranged outside Pamora, and reopened when its booking is cancelled. A need covered by what a booked package includes is *included* and settled the same way; while the venue is open it is listed first ([ADR-036](../../06-decisions/ADR-036-venue-packages-and-house-categories.md)). Members may add needs, mark them not needed, or record a vendor arranged outside Pamora with its price and deposit. The Occasion overview shows how many needs are settled; overdue needs lower readiness.
 
 ---
 

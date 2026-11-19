@@ -1,6 +1,6 @@
 # Glossary
 
-**Version:** 1.0.0
+**Version:** 1.1.0
 
 **Status:** Approved
 
@@ -404,6 +404,44 @@ Terminology should always reflect the business meaning rather than generic softw
 
 ---
 
+# Swahili Terms
+
+Pamora is offered in Swahili (the default) and English (ADR-039). Each business term has **one** Swahili term, used on every screen, email, message and document. Translators use these terms and do not substitute synonyms.
+
+**Status: proposed, pending approval by Pamora's native Swahili reviewer (ADR-039 §6).** Nothing in Swahili is released publicly until this table is approved; corrections are made here first, then in the product.
+
+| English | Swahili |
+|---|---|
+| Occasion | Shughuli |
+| Wedding | Harusi |
+| Funeral | Msiba |
+| Graduation | Mahafali |
+| Send-off | Send-off |
+| Kitchen party | Kitchen party |
+| Committee | Kamati |
+| Committee member | Mjumbe wa kamati |
+| Host | Mwenyeji |
+| Contribution | Mchango |
+| Pledge | Ahadi |
+| Pledge balance | Salio la ahadi |
+| Budget | Bajeti |
+| Expense | Matumizi |
+| Guest | Mgeni (wageni) |
+| Invitation card | Kadi ya mwaliko |
+| Check-in (at the door) | Kuingia |
+| Task | Kazi |
+| Checklist | Orodha ya kazi |
+| Reminder | Kikumbusho |
+| Vendor | Mtoa huduma |
+| Service | Huduma |
+| Quotation | Makadirio ya bei |
+| Booking | Uhifadhi |
+| Review | Maoni |
+| Sign in / Sign up / Sign out | Ingia / Jisajili / Toka |
+| Settings | Mipangilio |
+
+---
+
 # Related Documents
 
 * AI Master Context
@@ -413,3 +451,4 @@ Terminology should always reflect the business meaning rather than generic softw
 * Domain Model
 * Business Rules
 * Product Requirements Document
+* ADR-039 — Swahili and English: Swahili First

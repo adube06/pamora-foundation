@@ -42,6 +42,8 @@ Production
 
 Production is not a place to experiment with fixes. All changes start in the repository and pass through the formal deployment process.
 
+**Clarification (ADR-034, 2026-10-25):** changing Integration or Platform Settings through the super-admin page is an application feature — validated, authorized, audited and tested — not a manual production change. Settings pinned in the server environment still win over the page.
+
 ---
 
 # Consequences
