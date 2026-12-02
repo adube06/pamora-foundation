@@ -362,3 +362,15 @@ Integration settings managed by super admins.
 ### Changed
 
 * ADR-037 — header notes the amendment by ADR-041; launch defaults list guided WhatsApp (on, no credits) beside automatic WhatsApp (off until Meta approves Release B).
+
+---
+
+## [2.15.0] — 2026-12-03
+
+### Added
+
+* ADR-042 — Cards as Tanzanian Cards Are Made (Accepted). Per-guest details (QR, card type, card number, optional name) as separate movable elements; uploaded designs keep their own words; Pamora templates with inviting family, invitation line, honoured names, event parts, colours, contacts and closing; Swahili time on Swahili cards as the host's choice; guest lists imported from Excel/CSV with a preview. Contribution request cards deferred to their own ADR.
+
+### Changed
+
+* ADR-040 and ADR-039 note their amendment by ADR-042.

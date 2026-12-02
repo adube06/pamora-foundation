@@ -6,6 +6,8 @@
 
 **Domain(s):** Identity (a person's preferred language); Communication (the language of emails, notifications and messages); every domain's screens and API messages; Shared presentation (the language switch, formatting)
 
+**Amended by:** ADR-042 §4 (a Swahili card may print Swahili time when its host chooses)
+
 **Builds on:** ADR-037 §4 (message templates already exist in Swahili and English), ADR-038 §1 (templates per language are a Business Console setting)
 
 ---

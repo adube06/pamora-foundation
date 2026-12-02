@@ -8,6 +8,8 @@
 
 **Amends:** ADR-028 §8 (card designs)
 
+**Amended by:** ADR-042 (per-guest details: QR, card type, card number, optional name; template fields; Swahili time as the host's choice)
+
 **Builds on:** ADR-039 (cards are written in Swahili or English), ADR-038 (card prices stay Business Console settings)
 
 ---
