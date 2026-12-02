@@ -10,6 +10,8 @@
 
 **Depends on:** ADR-038 (every number below is a Business Console setting; the values here are its defaults)
 
+**Amended by:** ADR-041 (guided WhatsApp sending from the committee's own phones is the first channel, before Release A and B)
+
 ---
 
 # Context
@@ -114,7 +116,8 @@ The AI workstream may later suggest message wording. It never sends, schedules o
 | Free credits per occasion | 20 |
 | Pledge reminders | at most 5 per pledge, 3 days apart |
 | Quiet hours | 21:00–08:00 |
-| WhatsApp | off until Release B is approved by Meta |
+| WhatsApp (automatic, Release B) | off until Release B is approved by Meta |
+| WhatsApp (guided, ADR-041) | on for every occasion; uses no credits |
 | Event reminder the day before | off; available to switch on per occasion type |
 
 ---

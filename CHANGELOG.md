@@ -350,3 +350,15 @@ Integration settings managed by super admins.
 
 * Occasion PRD 1.1.0 — an Occasion gains an optional start and end time, a structured venue with an optional map link (replacing free-text Location) and a card language.
 * People PRD — references ADR-028 and ADR-040 for guest cards and their designs.
+
+---
+
+## [2.14.0] — 2026-12-03
+
+### Added
+
+* ADR-041 — Guided WhatsApp Delivery from the Committee's Own Phones (Accepted). A send queue that the committee works through one tap per guest from their own WhatsApp, shareable among members; cards arrive as a picture through the link preview; "sent by hand" kept apart from "delivered"; no credits used; Pamora never automates WhatsApp. Amends ADR-037 §3, §5, §6, §7.
+
+### Changed
+
+* ADR-037 — header notes the amendment by ADR-041; launch defaults list guided WhatsApp (on, no credits) beside automatic WhatsApp (off until Meta approves Release B).
