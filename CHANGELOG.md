@@ -337,3 +337,16 @@ Integration settings managed by super admins.
 
 * Identity PRD 1.1.0 — Preferred Language is Swahili or English (Swahili by default); set at sign-up (FR-001), changeable any time and used for the person's emails and notifications (FR-005).
 * Brand Guidelines — Localization: Swahili first; money, date and time formats; layouts checked in Swahili.
+
+---
+
+## [2.13.0] — 2026-12-02
+
+### Added
+
+* ADR-040 — Card Layout Elements (Accepted). Every card is built from placeable elements (guest name with an optional name line, QR, venue, date, time, dress code, location link, own text); eight card fonts; long names always fit; start time or start–end time; location link on the card, the card page and/or the delivery message; digital cards, print-ready PDFs or both. Amends ADR-028 §8.
+
+### Changed
+
+* Occasion PRD 1.1.0 — an Occasion gains an optional start and end time, a structured venue with an optional map link (replacing free-text Location) and a card language.
+* People PRD — references ADR-028 and ADR-040 for guest cards and their designs.

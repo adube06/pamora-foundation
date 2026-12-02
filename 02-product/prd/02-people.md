@@ -319,3 +319,5 @@ This is the same architecture used by large-scale systems such as Slack, GitHub 
 * User Journeys
 * Communication PRD
 * Identity PRD
+* ADR-028 — Guest Cards and Entry Check-In
+* ADR-040 — Card Layout Elements (card designs)

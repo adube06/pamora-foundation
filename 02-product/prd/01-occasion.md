@@ -1,6 +1,6 @@
 # Occasion Domain PRD
 
-**Version:** 1.0.0
+**Version:** 1.1.0
 
 **Status:** Approved
 
@@ -71,8 +71,10 @@ Represents one collaborative workspace.
 * Occasion Type
 * Description
 * Primary Date
+* Start Time (optional) and End Time (optional) — ADR-040 §3
 * Timezone
-* Location
+* Venue — venue name, area or address, and an optional map link (ADR-040 §4); replaces the free-text Location, whose existing values become the venue name
+* Card Language — Swahili (default) or English (ADR-039, ADR-040 §5)
 * Visibility
 * Status
 * Host
@@ -378,3 +380,4 @@ This is an architecture decision that makes Pamora feel like a Notion for occasi
 * Information Architecture
 * Planning PRD
 * Finance PRD
+* ADR-040 — Card Layout Elements (event time, venue and map link)
