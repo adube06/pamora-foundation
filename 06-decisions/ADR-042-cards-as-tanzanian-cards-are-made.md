@@ -37,7 +37,7 @@ Each guest's card carries up to four details of its own. On an uploaded design e
 | **QR code** with its white panel (ADR-040 §7) | The card | Shown; it cannot be hidden |
 | **Card type**, e.g. *DOUBLE* | The card's type | Shown |
 | **Card number**, e.g. *17 A* | The guest list's number/table column | Shown when the guest has one |
-| **Guest's name** | The guest list | Hidden; the host may show it |
+| **Guest's name** | The guest list | Shown (amended by §7); the host may hide it |
 
 The **card type's wording** is set per occasion. It defaults to *SINGLE · DOUBLE · FAMILY · VIP*, as the market prints it even on Swahili cards, and the host may change it (e.g. *WAWILI*). Card type and number may be placed as one line (*DOUBLE 17 A*) or apart.
 
@@ -79,6 +79,18 @@ The guest list import accepts an **Excel (.xlsx) or CSV file** as well as pasted
 
 Cards that ask for contributions (*Mchango wa Harusi*) are out of scope here. They connect to Finance (pledges, deadlines, contribution numbers) and need their own ADR when they are taken up.
 
+## 7. Amendment (2026-12-03): the guest's name is shown by default
+
+In use, hosts expected the guest's name on their uploaded design, and a hidden default read as "the name is missing". A **new uploaded design shows the guest's name** (script font), with the card type and number by the QR. The host hides it when the design has no place for a name. The editor shows each detail's *show on every card* switch in plain view, above the design, on the website and in the app alike. Its preview draws the occasion's **longest** real name and card type, so a place that fits them fits every card.
+
+## 8. Amendment (2026-12-03): several cards for one guest, guests without a name, one message per number
+
+Hosts send several cards to one person, for example five *DOUBLE* cards to one family elder's WhatsApp, often without naming each guest.
+
+* **Several cards at once.** Adding a guest or importing a list may ask for a **number of cards** (1–50 per line; at most 1,000 cards per import). The Excel column is *Idadi ya kadi / Cards*. Each card is a separate, billable card (ADR-028 §6) with its own QR code and code.
+* **Guests without a name** are issued as **MGENI 1, MGENI 2…**, numbered per phone number, carrying on from that number's earlier cards. A list row is left out only when it has neither a name nor a phone.
+* **One WhatsApp message per number** (ADR-041). When the send queue is prepared, all of a number's cards travel in **one message**: the greeting to the first guest with a name (or *MGENI*), then each card's name and link on its own line, and every card code. Each card keeps its own Delivery Log entry, so its status is still known card by card. The member's answer (sent, skipped, not on WhatsApp) applies to all of them. A card issued later for a number already waiting joins that number's message. Automatic SMS keeps one message per card.
+
 ---
 
 # Consequences
@@ -88,6 +100,7 @@ Cards that ask for contributions (*Mchango wa Harusi*) are out of scope here. Th
 * Pamora templates need real design work: backgrounds, font pairings and layouts per occasion type, checked against the market's standard. They are released as each meets that standard, not all at once.
 * The import gains file parsing and a preview step.
 * ADR-039 §7 keeps the standard clock everywhere except a Swahili card whose host chooses Swahili time.
+* §7–§8: the mobile app gains the same per-detail editor as the website, so either one can be used to place the details without undoing the other's work.
 
 ---
 

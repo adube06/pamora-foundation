@@ -374,3 +374,11 @@ Integration settings managed by super admins.
 ### Changed
 
 * ADR-040 and ADR-039 note their amendment by ADR-042.
+
+---
+
+## [2.16.0] — 2026-12-03
+
+### Changed
+
+* ADR-042 amended (§7, §8). The guest's name is shown by default on a new uploaded design, with plain show/hide switches. A guest may get several cards at once; guests without a name become MGENI 1, MGENI 2… per phone number; the WhatsApp send queue carries all of a number's cards in one message.
