@@ -1,6 +1,6 @@
 # Occasion Domain PRD
 
-**Version:** 1.1.0
+**Version:** 1.2.0
 
 **Status:** Approved
 
@@ -73,7 +73,7 @@ Represents one collaborative workspace.
 * Primary Date
 * Start Time (optional) and End Time (optional) — ADR-040 §3
 * Timezone
-* Venue — venue name, area or address, and an optional map link (ADR-040 §4); replaces the free-text Location, whose existing values become the venue name
+* Venue — venue name, and in Tanzania a region, district and optional ward chosen from Pamora's list, a typed street and house or landmark, and an optional map point and map link (ADR-040 §4, ADR-043); replaces the free-text Location, whose existing values become the venue name. Optional when the occasion is created
 * Card Language — Swahili (default) or English (ADR-039, ADR-040 §5)
 * Visibility
 * Status
@@ -124,9 +124,13 @@ Archived
 Alternative transitions:
 
 ```text
-Draft
+Draft / Planning / Active
    ↓
 Cancelled
+
+Active
+   ↓
+Planning   (only when the date is moved into the future)
 ```
 
 Rules:
@@ -134,6 +138,24 @@ Rules:
 * Only valid transitions are permitted.
 * Every transition creates an Activity Log.
 * State changes may trigger notifications.
+
+## 6.1 How the stage changes
+
+Hosts should not have to manage the stage. Pamora moves it forward when the work shows it, and leaves to the host only the decisions that only the host can make.
+
+| Change | How | When |
+| --- | --- | --- |
+| Draft → Planning | **Automatic** | The first time any of these happens: a committee member is invited (ADR-044), a planning task or item is added, or anything is recorded in Finance (budget line, pledge, contribution or expense). |
+| Planning → Active | **Automatic** | At the start of the occasion's primary date, in the occasion's timezone. A Draft occasion that reaches its date passes through Planning to Active, and both changes are recorded. An occasion with no date stays in Planning. |
+| Active → Planning | **Automatic** | The host moves the primary date into the future after the occasion became Active (postponement). |
+| Active → Completed | **Manual**, by the Host | The host taps **Mark as completed**. Pamora suggests it from 7 days after the date, but never completes an occasion by itself, because contributions and pledges often arrive after the event and a completed occasion is read-only (BR-008). |
+| Completed → Archived | **Manual**, by the Host | Unchanged (FR-003). |
+| Draft / Planning / Active → Cancelled | **Manual**, by the Host | Unchanged (FR-004). |
+
+* The edit form **no longer offers a stage choice**. The overview shows the stage with its reason ("Planning since Juma was invited to the committee, 3 Dec") and only the actions the host may take now: **Mark as completed** and **Cancel occasion**, plus **Archive** once completed.
+* An automatic change is recorded in the activity log as made **by Pamora**, with the action that caused it.
+* An automatic change happens once. Removing the item that caused it (for example deleting the only planning task) does not move the occasion back to Draft.
+* A cancelled, completed or archived occasion is never changed automatically.
 
 ---
 
@@ -381,3 +403,5 @@ This is an architecture decision that makes Pamora feel like a Notion for occasi
 * Planning PRD
 * Finance PRD
 * ADR-040 — Card Layout Elements (event time, venue and map link)
+* ADR-043 — Venue Location by Tanzanian Address
+* ADR-044 — Committee Invitations by Phone and WhatsApp (an invitation moves Draft to Planning)

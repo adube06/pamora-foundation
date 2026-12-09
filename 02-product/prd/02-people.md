@@ -1,6 +1,6 @@
 # People Domain PRD
 
-**Version:** 1.0.0
+**Version:** 1.1.0
 
 **Status:** Approved
 
@@ -65,12 +65,16 @@ Owns:
 
 ## Invitation
 
-Represents an invitation sent to a participant.
+Represents an invitation to join an Occasion's committee (ADR-044).
+
+Carries the invitee's name, phone number (international form) and role, a single-use link, and who shared it and when.
 
 States:
 
 * Pending
-* Accepted
+* Accepted (awaiting approval)
+* Approved
+* Rejected
 * Declined
 * Expired
 * Revoked
@@ -99,25 +103,39 @@ A participant may hold multiple responsibilities.
 
 ## FR-001 — Invite Participant
 
-The Host or authorized member shall invite a User to an Occasion.
+The Host or authorized member shall invite a person to the Occasion's committee by name, phone number and role (ADR-044). Guest is not a committee role; guests are invited with cards (ADR-028).
 
 Acceptance Criteria:
 
 * Invitation created.
-* Invitation delivered.
-* Invitation recorded.
+* Invitation shared by the inviter from their own WhatsApp, or its link copied (ADR-044 §2, ADR-041).
+* Sharing recorded as "shared by hand", with who and when.
+* Invitation can be resent or revoked.
 * Audit entry generated.
 
 ---
 
 ## FR-002 — Accept Invitation
 
-The invited User may accept an invitation.
+The invited person may accept an invitation after logging in or registering. The link works once.
 
 Acceptance Criteria:
 
-* Membership created.
-* Permissions assigned.
+* Membership created as **awaiting approval**, holding no permissions (ADR-044 §3).
+* Activity recorded.
+
+Once accounts have verified phone numbers (Stage 2), an account whose verified phone matches the invited phone joins directly with the invited role.
+
+---
+
+## FR-002a — Approve or Reject a Joining Member
+
+An authorized member (`people.invite_member`) approves or rejects a member awaiting approval, seeing the account's name, phone and email beside the name and phone the invitation was sent to.
+
+Acceptance Criteria:
+
+* Approval grants exactly the invited role, and the member becomes Active.
+* Rejection ends the membership and the invitation.
 * Activity recorded.
 
 ---
@@ -156,7 +174,7 @@ Ownership transfer must be recorded in the audit log.
 Invited
     │
     ▼
-Accepted
+Awaiting approval   (ADR-044; skipped when a verified phone matches)
     │
     ▼
 Active
@@ -173,6 +191,10 @@ Invited
     ├── Declined
     ├── Expired
     └── Revoked
+
+Awaiting approval
+    │
+    └── Rejected
 ```
 
 ---
@@ -203,6 +225,8 @@ These concepts must remain separate.
 
 # 8. RSVP
 
+A member's RSVP is not asked of the committee: committee members are the organisers (ADR-044 §6). Guest attendance comes from cards and check-in (ADR-028).
+
 Guests may respond with:
 
 * Attending
@@ -221,9 +245,12 @@ Optional fields:
 
 This domain emits events such as:
 
-* InvitationSent
+* InvitationCreated (formerly InvitationSent, ADR-044 §7)
+* InvitationShared
 * InvitationAccepted
 * InvitationDeclined
+* MemberApproved
+* MemberRejected
 * MemberJoined
 * MemberRemoved
 * ResponsibilityAssigned
@@ -318,6 +345,8 @@ This is the same architecture used by large-scale systems such as Slack, GitHub 
 * Business Rules
 * User Journeys
 * Communication PRD
+* ADR-028 — Guest Cards and Entry Check-In
+* ADR-044 — Committee Invitations by Phone and WhatsApp
 * Identity PRD
 * ADR-028 — Guest Cards and Entry Check-In
 * ADR-040 — Card Layout Elements (card designs)

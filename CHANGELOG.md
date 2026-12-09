@@ -382,3 +382,18 @@ Integration settings managed by super admins.
 ### Changed
 
 * ADR-042 amended (§7, §8). The guest's name is shown by default on a new uploaded design, with plain show/hide switches. A guest may get several cards at once; guests without a name become MGENI 1, MGENI 2… per phone number; the WhatsApp send queue carries all of a number's cards in one message.
+
+---
+
+## [2.17.0] — 2026-12-09
+
+### Added
+
+* ADR-043 — Venue Location by Tanzanian Address (Accepted). A venue is a name plus region, district and ward chosen from a Pamora-kept list, a typed street and house or landmark, and an optional map point taken with "Use my current location". A booked venue offers to fill the address. Choosing a point on a map is deferred until a map provider is chosen. Amends ADR-040 §4.
+* ADR-044 — Committee Invitations by Phone and WhatsApp (Accepted). Invite by name, phone and role, shared from the inviter's own WhatsApp (ADR-041). Stage 1: whoever accepts waits for the inviter's approval. Stage 2: verified phone accounts join directly. The Guest role and "Your RSVP" are removed from the committee page. Amends People PRD §4, §5, §6, §9.
+
+### Changed
+
+* People PRD 1.1.0 — invitations by name, phone and role shared on WhatsApp; awaiting-approval state; FR-002a approve or reject; RSVP not asked of the committee; new events (ADR-044).
+* ADR-040 — header notes the amendment by ADR-043.
+* Occasion PRD 1.2.0 — venue follows ADR-043. §6.1: Draft → Planning and Planning → Active happen automatically; Completed, Archived and Cancelled stay manual; the manual stage choice is removed; Active returns to Planning when the date is postponed.
