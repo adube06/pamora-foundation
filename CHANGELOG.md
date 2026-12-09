@@ -397,3 +397,11 @@ Integration settings managed by super admins.
 * People PRD 1.1.0 — invitations by name, phone and role shared on WhatsApp; awaiting-approval state; FR-002a approve or reject; RSVP not asked of the committee; new events (ADR-044).
 * ADR-040 — header notes the amendment by ADR-043.
 * Occasion PRD 1.2.0 — venue follows ADR-043. §6.1: Draft → Planning and Planning → Active happen automatically; Completed, Archived and Cancelled stay manual; the manual stage choice is removed; Active returns to Planning when the date is postponed.
+
+---
+
+## [2.18.0] — 2026-12-09
+
+### Changed
+
+* ADR-044 §4 amended during implementation: a person who accepted an invitation by phone is held on the invitation until approved, and no OccasionMember exists before approval, instead of an "Awaiting approval" membership state. Every access check treats a membership as access, so this keeps them from seeing anything before approval (ADR-015). People PRD §5 and §6 updated to match.

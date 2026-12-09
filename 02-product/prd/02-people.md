@@ -121,7 +121,7 @@ The invited person may accept an invitation after logging in or registering. The
 
 Acceptance Criteria:
 
-* Membership created as **awaiting approval**, holding no permissions (ADR-044 §3).
+* The invitation becomes **accepted, awaiting approval**, holding the account that accepted it. No membership exists yet, so nothing is granted (ADR-044 §3, §4).
 * Activity recorded.
 
 Once accounts have verified phone numbers (Stage 2), an account whose verified phone matches the invited phone joins directly with the invited role.
@@ -135,7 +135,7 @@ An authorized member (`people.invite_member`) approves or rejects a member await
 Acceptance Criteria:
 
 * Approval grants exactly the invited role, and the member becomes Active.
-* Rejection ends the membership and the invitation.
+* Rejection closes the invitation; no membership was ever made.
 * Activity recorded.
 
 ---
@@ -174,8 +174,8 @@ Ownership transfer must be recorded in the audit log.
 Invited
     │
     ▼
-Awaiting approval   (ADR-044; skipped when a verified phone matches)
-    │
+Accepted, awaiting approval   (on the Invitation, before any membership exists — ADR-044 §4;
+    │                          skipped when a verified phone matches)
     ▼
 Active
     │
@@ -192,7 +192,7 @@ Invited
     ├── Expired
     └── Revoked
 
-Awaiting approval
+Accepted, awaiting approval
     │
     └── Rejected
 ```

@@ -59,7 +59,7 @@ The link works **once**. After someone accepts it, nobody else can use it.
 
 ### Stage 1 (now): the inviter approves
 
-Accepting does **not** grant the role yet. The person becomes a member **awaiting approval**:
+Accepting does **not** grant the role yet. The person is **awaiting approval** (held on the invitation, not yet a member — §4):
 
 * they hold **no permissions** and see only a waiting screen: the occasion's title and *"Waiting for {inviter} to confirm you"*;
 * the committee page shows them to members holding `people.invite_member`, with the **account's name, phone (if the account has one) and email** beside the **name and phone the invitation was sent to**;
@@ -88,7 +88,7 @@ Pending ──► Accepted ──► Approved
    └──► Revoked
 ```
 
-An **OccasionMember** created from an invitation starts as **Awaiting approval** and becomes **Active** when approved. A member awaiting approval holds no permissions (ADR-015, default deny).
+**No OccasionMember exists while awaiting approval.** The person who accepted is held on the invitation (*accepted by*), and the OccasionMember is created only on approval. Every access check in Pamora treats a membership as access to the occasion, so holding the person outside membership guarantees they see nothing before approval (ADR-015, default deny). *(Amended 2026-12-09 during implementation; this replaces an "Awaiting approval" membership state, which would have needed every member check to exclude it.)*
 
 ## 5. Who may do what
 
@@ -117,7 +117,7 @@ People adds **InvitationShared**, **MemberApproved** and **MemberRejected** to i
 * Committees can be formed now, over the channel they already use, with no email, SMS or provider needed.
 * Fixes the delivery gap: FR-001's "invitation delivered" becomes *shared by hand*, a claim by the inviter, kept apart from automatic delivery in the same way as ADR-041 §5.
 * Joining has one extra step, the inviter's approval, until Stage 2. In return a forwarded link can never give a stranger Treasurer access.
-* People gains phone and name on invitations, two new invitation states, an *awaiting approval* membership state and three events. Existing email invitations keep working.
+* People gains name, phone, *shared by* and *accepted by* on invitations, two new invitation states and new events. Membership states are unchanged. Existing email invitations keep working.
 * Removing *Your RSVP* and the Guest role from the committee page leaves one clear path for guests: cards (ADR-028).
 * Stage 2 depends on the Identity phone work and an SMS provider. Until then, approval is the safeguard.
 * Creating the first committee invitation moves a Draft occasion to Planning (Occasion PRD §6).
