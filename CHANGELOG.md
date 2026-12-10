@@ -464,3 +464,11 @@ Integration settings managed by super admins.
 ### Changed
 
 * Finance PRD 1.4.0 — FR-003e: working the contributor list like the committee's own sheet: search, filters (including "To confirm"), sorting, totals, a person's details with their pledges, payments and actions; the committee can change a pledge's amount, which confirms it; cancelling asks first; committee-recorded pledges are Confirmed; people are chosen by typing. FR-006: the Finance page opens on pledged, received and still owed, budget or not, then Contributors, Payments, and Budget and expenses one at a time, in Swahili and English.
+
+---
+
+## [2.24.0] — 2026-12-10
+
+### Changed
+
+* Finance PRD 1.5.0 — FR-004: a payment may carry its reference code, which is never used twice; the same person, amount and day asks before saving; every payment shows who recorded it and whether it came from an imported list. New FR-004a: a wrong payment is reversed by an entry of the opposite amount, never edited or deleted; reversals send no message, and a card is withdrawn only when it was the wrong person or the money never came and no tier is still reached. FR-006: the Payments part shows totals by method, grouping by day, search, filters, an Excel download and whether the thank-you was sent. New event ContributionReversed.

@@ -1,6 +1,6 @@
 # Finance Domain PRD
 
-**Version:** 1.4.0
+**Version:** 1.5.0
 
 **Status:** Approved
 
@@ -148,6 +148,8 @@ Possible sources:
 
 Every Contribution may reference a Pledge but is not required to. Every Contribution belongs to a Contributor; people who never pledged contribute normally.
 
+A Contribution may carry the payment's reference code (the M-Pesa, Tigo Pesa or bank transaction code) and records where it came from: typed in, or brought in from an imported list. A Contribution is never edited or deleted; a wrong one is reversed by a new entry (FR-004a, ADR-004).
+
 ---
 
 ## Expense
@@ -278,6 +280,24 @@ The platform must distinguish between:
 
 In V1.0, recording is manual and self-reported — there is no payment gateway verification. Trust is established through audit logs, the immutable ledger, and role permissions, not payment confirmation. See [ADR-027](../../06-decisions/ADR-027-manual-financial-recording-during-mvp.md).
 
+Acceptance criteria:
+
+* A payment may carry its reference code. A reference code already used on this Occasion by a payment that still stands is refused, with who it was recorded for.
+* A payment from the same Contributor, of the same amount, on the same day as one that still stands asks "Is this the same payment?" before saving; the organiser either cancels or confirms it is another payment.
+* Every payment shows who recorded it. A payment brought in from an imported list says so, rather than a method and the day of the import.
+
+## FR-004a — Correcting a Payment
+
+A payment recorded by mistake is never edited or deleted: it is reversed (ADR-004, ADR-027; ADR-047 does the same for provider reversals).
+
+Acceptance criteria:
+
+* Those who may record contributions can mark a payment as wrong, choosing why: the amount was wrong, it was the wrong person, it was recorded twice, or the money never came. A note is optional.
+* Reversing adds an entry of the opposite amount, linked to the payment it reverses, dated the day of the reversal and recorded by whoever reversed it. Every total, balance and status counts both, so the payment no longer counts. The right payment, if any, is then recorded as usual.
+* A reversed payment stays on the list, struck through, with the reason. A reversal cannot itself be reversed, and a payment is reversed only once.
+* Reversed payments and reversals are not counted in the number of payments.
+* No message goes out about a reversal. A card the payment earned stays when the person did pay and only the amount was wrong; when it was the wrong person or the money never came, and what that person has paid no longer reaches any card tier, the card it earned is withdrawn.
+
 ---
 
 ## FR-005 — Record Expense
@@ -295,6 +315,8 @@ Financial summaries are calculated dynamically.
 They must never become the primary source of truth.
 
 The Finance page opens on the figures a committee asks first, whether or not there is a budget: pledged, received and still owed, how many people have pledged, and the share of the pledges received. Like pledges and contributions, these are open to every member.
+
+The Payments part shows the total and how much came by each method (cash, mobile money, bank, other, and from an imported list), so the treasurer can check them against the cash held and the accounts. Payments are grouped by day and can be searched by name, phone or reference code, filtered by date and method, and downloaded as Excel. Opening a payment's person shows their details (FR-003e). Each payment shows whether its thank-you message was sent.
 
 Below them the page shows one part at a time: Contributors (the default), Payments, and Budget and expenses (only for those who may see the budget). The address keeps the part open, so a refresh or a shared link returns to it. Every word on the page is in Swahili and English (ADR-039).
 
@@ -345,6 +367,7 @@ The Finance Domain emits:
 * PledgesImported
 * ContributorsMerged
 * ContributionReceived
+* ContributionReversed
 * ExpenseRecorded
 * BudgetExceeded
 * FundingGoalReached
