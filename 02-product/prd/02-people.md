@@ -1,6 +1,6 @@
 # People Domain PRD
 
-**Version:** 1.5.0
+**Version:** 1.6.0
 
 **Status:** Approved
 
@@ -81,21 +81,11 @@ States:
 
 ---
 
-## Responsibility
+## Kamati Ndogo (Sub-committee)
 
-Represents duties assigned within an Occasion.
+A group within the committee that takes one part of the work, such as Chakula, Mapambo or Usafiri (ADR-045). It has a name, members from the committee, and an optional leader among them. A member may belong to several. Ready-made names are offered, and the committee may type its own.
 
-Examples:
-
-* Chairperson
-* Treasurer
-* Secretary
-* Catering Lead
-* Logistics Lead
-* Decoration Lead
-* Transport Coordinator
-
-A participant may hold multiple responsibilities.
+Kamati ndogo replace the earlier fixed responsibility labels. Belonging to one, or leading it, grants no permissions.
 
 ---
 
@@ -178,9 +168,16 @@ Users may decline invitations without affecting the Occasion.
 
 ---
 
-## FR-004 — Assign Responsibilities
+## FR-004 — Organise Kamati Ndogo
 
-Authorized users may assign one or more responsibilities to an Occasion Member.
+Members holding `people.assign_responsibility` may create, rename and delete kamati ndogo, and choose their members and leader (ADR-045). Every committee member sees them.
+
+Acceptance Criteria:
+
+* Ready-made names, each usable once per Occasion, and typed names, unique within the Occasion.
+* The leader is one of the kamati ndogo's members.
+* A member who leaves or is removed drops out of every kamati ndogo; a kamati ndogo they led has no leader until one is chosen.
+* Each change is recorded in the activity log.
 
 ---
 
@@ -261,9 +258,11 @@ Illustrative categories:
 * Publish Announcements
 * View Reports
 
+**Committee roles.** Chairperson, Vice Chairperson, Treasurer, Secretary, Assistant Secretary, Coordinator, Member and Observer, in that order (ADR-045 §4). The two deputies hold fewer powers than the office they deputise for.
+
 **Roles in plain words.** Each role is described in one sentence of what it may do, shown wherever a role is chosen or explained: the invite form, a role change, the committee page, and the invitation page. Each sentence must match the role's permissions. A test checks them against each other.
 
-**Seeing the money.** Every member sees pledges and contributions (Product Philosophy Principle 6). The budget and expenses (`finance.view_budget`) are seen by the Host, Treasurer, Chairperson and Secretary. Recording money and editing the budget stay with the Host and Treasurer.
+**Seeing the money.** Every member sees pledges and contributions (Product Philosophy Principle 6). The budget and expenses (`finance.view_budget`) are seen by the Host, Treasurer, Chairperson, Vice Chairperson and Secretary. Recording money and editing the budget stay with the Host and Treasurer.
 
 Responsibilities describe **what someone does**.
 
@@ -303,7 +302,7 @@ This domain emits events such as:
 * MemberRejected
 * MemberJoined
 * MemberRemoved
-* ResponsibilityAssigned
+* SubcommitteeCreated, SubcommitteeUpdated, SubcommitteeDeleted (ADR-045; replace ResponsibilityAssigned)
 * OwnershipTransferred
 
 ---
@@ -397,6 +396,7 @@ This is the same architecture used by large-scale systems such as Slack, GitHub 
 * Communication PRD
 * ADR-028 — Guest Cards and Entry Check-In
 * ADR-044 — Committee Invitations by Phone and WhatsApp
+* ADR-045 — Committee Structure: Kamati Ndogo and Deputy Roles
 * Identity PRD
 * ADR-028 — Guest Cards and Entry Check-In
 * ADR-040 — Card Layout Elements (card designs)

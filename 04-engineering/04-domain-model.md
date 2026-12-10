@@ -143,6 +143,7 @@ Manage everyone participating in an Occasion.
 * RSVP
 * Guest Card and Check-In — an invitee's personal entry card, which does not require a User account ([ADR-028](../06-decisions/ADR-028-guest-cards-and-entry-check-in.md))
 * Participant Roles
+* Kamati Ndogo — the committee's sub-committees, each with members and an optional leader, granting no permissions ([ADR-045](../06-decisions/ADR-045-committee-structure-kamati-ndogo-and-deputy-roles.md))
 
 ---
 

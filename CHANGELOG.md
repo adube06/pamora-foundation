@@ -405,3 +405,21 @@ Integration settings managed by super admins.
 ### Changed
 
 * ADR-044 §4 amended during implementation: a person who accepted an invitation by phone is held on the invitation until approved, and no OccasionMember exists before approval, instead of an "Awaiting approval" membership state. Every access check treats a membership as access, so this keeps them from seeing anything before approval (ADR-015). People PRD §5 and §6 updated to match.
+
+---
+
+## [2.19.0] — 2026-12-10
+
+### Added
+
+* ADR-045 — Committee Structure: Kamati Ndogo and Deputy Roles (Accepted). Kamati ndogo (sub-committees) with members and an optional leader replace the fixed responsibility labels, from ready-made or typed names, granting no permissions. Vice Chairperson and Assistant Secretary roles with fewer powers than the office they deputise for. Amends ADR-044 §1 and Domain Model §3.
+
+### Changed
+
+* People PRD 1.2.0 — §7: the Chairperson and Secretary see the budget and expenses.
+* People PRD 1.3.0 — FR-001a: copy a committee from a past occasion.
+* People PRD 1.4.0 — FR-001b: import a committee list from Excel or pasted lines, and download it.
+* People PRD 1.5.0 — §7: every role described in plain words; FR-005a: a member may leave the committee at any stage.
+* People PRD 1.6.0 — §4 and FR-004: kamati ndogo replace responsibilities; §7: the committee roles and who sees the budget; §9: kamati ndogo events (ADR-045).
+* ADR-044 — header and §1 note the amendment by ADR-045.
+* Domain Model — People owns Kamati Ndogo (ADR-045).

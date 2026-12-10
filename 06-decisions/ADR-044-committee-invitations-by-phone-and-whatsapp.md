@@ -8,6 +8,8 @@
 
 **Amends:** People PRD §4 (Invitation states), §5 FR-001 and FR-002, §6 (Membership Lifecycle), §9 (Domain Events)
 
+**Amended by:** ADR-045 §4 (two deputy roles)
+
 **Builds on:** ADR-002 (one membership model), ADR-009 (identity separate from membership), ADR-028 (guests are invited with cards), ADR-041 (guided WhatsApp from the committee's own phones)
 
 ---
@@ -35,7 +37,7 @@ To invite someone to the committee, a member holding `people.invite_member` give
 
 * the person's **name**, as the committee knows them;
 * their **phone number**, which is required and stored in international form (`0712 345 678` → `255712345678`, as in ADR-041 §9);
-* their **role**: Chairperson, Treasurer, Secretary, Coordinator, Member or Observer.
+* their **role**: Chairperson, Treasurer, Secretary, Coordinator, Member or Observer. *(ADR-045 §4 adds Vice Chairperson and Assistant Secretary.)*
 
 Email is not asked for. **Guest is not offered** as a committee role, because guests are invited with cards (ADR-028).
 
