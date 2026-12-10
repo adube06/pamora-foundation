@@ -1,6 +1,6 @@
 # Finance Domain PRD
 
-**Version:** 1.6.0
+**Version:** 1.7.0
 
 **Status:** Approved
 
@@ -70,7 +70,7 @@ Stored attributes:
 * Created By
 * Created At
 
-The Planned Amount is optional. When an Occasion has no Budget, its first Expense creates one, with the default categories and no Planned Amount; percentages and the Budget Status are shown only once a Planned Amount is set (ADR-048 §3).
+The Planned Amount is optional. When an Occasion has no Budget, its first Expense creates one, with the default categories and no Planned Amount; percentages and the Budget Status are shown only once a Planned Amount is set (ADR-048 §3). A Budget can also be made with no Planned Amount, and its Name defaults to "<occasion> budget" (ADR-049 §4).
 
 A Budget has many Budget Categories (a separate entity, see below) — Categories are a relationship, not a field on Budget.
 
@@ -90,7 +90,7 @@ Examples:
 * Entertainment
 * Miscellaneous
 
-Every Budget starts with these. Whoever records expenses may add a category while recording one; categories are not renamed or removed, so past expenses keep theirs (ADR-048 §4).
+Every Budget starts with these. Whoever records expenses may add a category while recording one, and whoever edits the budget may add one from the budget; categories are not renamed or removed, so past expenses keep theirs (ADR-048 §4, ADR-049 §4).
 
 ---
 
@@ -105,6 +105,8 @@ Decoration
 Estimated Cost:
 
 TZS 800,000
+
+A Budget Item has a category, a name and an estimated cost. It may also carry a quantity and a unit price (the estimated cost is then worked out from them) and a supplier. Budget Items are a plan, not money that moved: those who edit the budget may change or remove them, and every change is recorded in the activity log. Items a booking or an outside arrangement added say so and change only through it; an item with expenses against it is not removed or moved to another category (ADR-049 §1, §2).
 
 ---
 
@@ -166,7 +168,7 @@ Required fields include:
 * What it was for
 * Recorded By
 
-An Expense may also carry who was paid, how it was paid (cash, mobile money, bank transfer, other), the payment's reference code, and receipt photos (Media assets, seen only by those who may see the budget). It records where it came from: typed in, or from a vendor booking's payment (ADR-030 §9). An Expense is never edited or deleted; a wrong one is reversed by a new entry (FR-005a, ADR-048).
+An Expense may also carry who was paid, how it was paid (cash, mobile money, bank transfer, other), the payment's reference code, and receipt photos (Media assets, seen only by those who may see the budget). It records where it came from: typed in, or from a vendor booking's payment (ADR-030 §9). It may name the Budget Item it paid for, in its own category (ADR-049 §3). An Expense is never edited or deleted; a wrong one is reversed by a new entry (FR-005a, ADR-048).
 
 ---
 
@@ -181,7 +183,9 @@ The dashboard should always display:
 * Money in Hand (received, less spent)
 * Remaining Budget
 * Funding Progress
+* Still to Raise (planned, less received, less what confirmed pledges still owe)
 * Spending Progress
+* Still to Pay to suppliers
 
 Users should understand financial health within seconds.
 
@@ -197,15 +201,25 @@ The Host may create a Budget during Occasion setup.
 
 Acceptance Criteria:
 
-* Budget created.
+* Budget created, with or without a planned amount; its name is optional.
 * Default categories available.
-* Categories editable.
+* Those who edit the budget can add categories from the budget. Categories are not renamed or removed (ADR-048 §4).
+* The planned amount can be set or changed at any time. The budget shows its items' total beside the planned amount, with the difference, and offers to make the items' total the planned amount (ADR-049 §4).
+* The budget can be downloaded as Excel: each category's items with supplier, quantity, unit price, estimate, paid and still to pay, and the totals.
 
 ---
 
 ## FR-002 — Add Budget Item
 
 Authorized users may add Budget Items.
+
+Acceptance criteria:
+
+* An item has a category (chosen, never pre-selected), a name and an estimated cost. A quantity and unit price are optional; given both, they work out the estimate. A supplier is optional.
+* Those who edit the budget can change an item or remove it. The activity log records what it was before and after (ADR-049 §1).
+* Items added by a booking or an outside arrangement are labelled as such and are changed only through it.
+* An item with expenses against it cannot be removed or moved to another category; its cost can be set to 0.
+* Each item shows what was paid against it and what is still to pay.
 
 ---
 
@@ -317,7 +331,8 @@ Acceptance criteria:
 * Spending can be recorded before any budget exists: the first expense creates the budget, with no planned amount (ADR-048 §3).
 * A new category can be added while recording an expense.
 * A reference code is stored in capitals without spaces and is never used twice by expenses that still stand. An expense in the same category, of the same amount, on the same day as one that still stands asks "Is this the same expense?" before saving.
-* Every expense shows who recorded it and whether it has a receipt. An expense Pamora recorded from a booking's payment says so.
+* Every expense shows who recorded it and whether it has a receipt. An expense Pamora recorded from a booking's payment says so, names the vendor as who was paid, and is linked to the booking's budget item.
+* An expense may name the budget item it paid for, from its category's items. It is optional (ADR-049 §3).
 
 ## FR-005a — Correcting an Expense
 
@@ -342,9 +357,9 @@ The Finance page opens on the figures a committee asks first, whether or not the
 
 The Payments part shows the total and how much came by each method (cash, mobile money, bank, other, and from an imported list), so the treasurer can check them against the cash held and the accounts. Payments are grouped by day and can be searched by name, phone or reference code, filtered by date and method, and downloaded as Excel. Opening a payment's person shows their details (FR-003e). Each payment shows whether its thank-you message was sent.
 
-The Finance page's opening figures also show, to every member, the total spent and the money in hand (ADR-048 §5).
+The Finance page's opening figures also show, to every member, the total spent and the money in hand (ADR-048 §5), and, once there is a planned amount, the target, the funding progress and what is still to raise (ADR-049 §7).
 
-The Expenses part shows the total spent and the money in hand, by how it was paid; the total for each category beside what was planned for it, marking categories over their plan; and the expenses grouped by day. Expenses can be searched by what they were for, who was paid or reference code, filtered by date, category and method, and downloaded as Excel. The Budget part shows the planned amount (or a way to set it), and each category's planned and spent amounts with its budget items.
+The Expenses part shows the total spent and the money in hand, by how it was paid; the total for each category beside what was planned for it, marking categories over their plan; and the expenses grouped by day. Expenses can be searched by what they were for, who was paid or reference code, filtered by date, category and method, and downloaded as Excel. The Expenses part also shows what is still to pay to suppliers beside the money in hand. The Budget part shows the planned amount (or a way to set it), the items' total and its difference from the plan, the status, what was spent, what is still to pay, and what is still to raise with pending pledges apart; then each category's planned, spent and still to pay, with its items, each with its supplier, quantity and unit price, paid and still to pay. Those who edit the budget add, change and remove items and add categories there, and anyone who may see the budget can download it as Excel.
 
 Below them the page shows one part at a time: Contributors (the default), Payments, Expenses and Budget (the last two only for those who may see the budget). The address keeps the part open, so a refresh or a shared link returns to it. Every word on the page is in Swahili and English (ADR-039).
 
@@ -357,23 +372,34 @@ Funding Progress is calculated from:
 ```text
 Received Contributions
 +
-Confirmed Pledges
+What Confirmed Pledges still owe (each pledge less what was paid against it)
 =
 Funding Progress
 ```
 
-Pending Pledges should be displayed separately.
+A pledge counts only for its unpaid part, because what was paid already counts as received (ADR-049 §6).
+
+Still to Raise = Planned Amount − Received Contributions − What Confirmed Pledges still owe, never below 0.
+
+What Pending Pledges still owe is displayed separately and not counted.
 
 ---
 
 # 8. Budget Status
 
-Each Budget may be:
+Each Budget with a planned amount is one of:
 
-* Under Budget
 * On Track
 * At Risk
 * Over Budget
+
+Each category's expected cost is the larger of what its items plan and what was spent in it; the budget's expected cost is their sum (what was spent plus what is still to pay). The status is the first that applies:
+
+* **Over Budget:** spent is more than the planned amount.
+* **At Risk:** the expected cost is more than the planned amount, or spent is 90% of it or more.
+* **On Track:** otherwise.
+
+"Under Budget" is no longer used: before spending begins it only meant nothing had been spent (ADR-049 §5). With no planned amount there is no status.
 
 The status should update automatically.
 
@@ -398,6 +424,11 @@ The Finance Domain emits:
 * ContributionReversed
 * ExpenseRecorded
 * ExpenseReversed (ADR-048; ContributionReversed likewise)
+* BudgetCategoryAdded (ADR-049)
+* BudgetItemAdded
+* BudgetItemAdjusted (a booking or vendor need changed it)
+* BudgetItemUpdated (ADR-049)
+* BudgetItemRemoved (ADR-049)
 * BudgetExceeded
 * FundingGoalReached
 
@@ -434,7 +465,7 @@ Capabilities include:
 * Record Contributions
 * Record Expenses
 
-Contribution Rules are set with Edit Budget. Contributors and pledges are visible to every member, like contributions (ADR-046 §6). Every member also sees the total spent and the money in hand; the expenses themselves, their receipts and the budget stay with View Budget (ADR-048 §5).
+Contribution Rules are set with Edit Budget. Contributors and pledges are visible to every member, like contributions (ADR-046 §6). Every member also sees the total spent and the money in hand (ADR-048 §5), and the target, funding progress and what is still to raise (ADR-049 §7); the expenses themselves, their receipts, the categories and the budget items stay with View Budget.
 * Export Reports
 
 Permission decisions are based on Occasion Membership.

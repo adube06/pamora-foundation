@@ -485,3 +485,16 @@ Integration settings managed by super admins.
 
 * Finance PRD 1.6.0 — §4: Budget planned amount optional; categories can be added; Expense carries what it was for, payee, method, reference, source and receipts. §5: Money in Hand. FR-005 acceptance criteria; new FR-005a Correcting an Expense; FR-006: an Expenses part and a Budget part, and the total spent and money in hand for every member. New event ExpenseReversed.
 * People PRD 1.8.0 — Seeing the money: every member sees the total spent and the money in hand.
+
+---
+
+## [2.26.0] — 2026-12-10
+
+### Added
+
+* ADR-049 — A Budget Plan the Committee Keeps Up to Date: budget items are a plan and can be changed or removed, with each change in the activity log; items carry an optional quantity, unit price and supplier; an expense can name the budget item it paid for, giving paid and still to pay; the plan is compared with its items' total; the budget status is defined from the expected cost and "Under Budget" is dropped; Funding Progress counts each confirmed pledge only for its unpaid part, with Still to Raise; every member sees the target. New events BudgetItemUpdated, BudgetItemRemoved and BudgetCategoryAdded; BudgetItemAdded and BudgetItemAdjusted listed.
+
+### Changed
+
+* Finance PRD 1.7.0 — §4: Budget Item fields and rules, Expense may name its budget item, a budget may be made with no planned amount. §5: Still to Raise and Still to Pay. FR-001 acceptance criteria (categories are added, not edited; items' total against the plan; Excel download). FR-002 acceptance criteria. FR-005: booking expenses name the vendor and link to the booking's item; an expense may name its item. FR-006: the Budget part and the target for every member. §7 Funding Progress counts pledges once; §8 Budget Status defined. ADR-048 marked as amended by ADR-049.
+* People PRD 1.9.0 — Seeing the money: every member also sees the target and what is still to raise.
