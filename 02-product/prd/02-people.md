@@ -1,6 +1,6 @@
 # People Domain PRD
 
-**Version:** 1.1.0
+**Version:** 1.2.0
 
 **Status:** Approved
 
@@ -214,6 +214,8 @@ Illustrative categories:
 * Manage Vendors
 * Publish Announcements
 * View Reports
+
+**Seeing the money.** Every member sees pledges and contributions (Product Philosophy Principle 6). The budget and expenses (`finance.view_budget`) are seen by the Host, Treasurer, Chairperson and Secretary. Recording money and editing the budget stay with the Host and Treasurer.
 
 Responsibilities describe **what someone does**.
 
