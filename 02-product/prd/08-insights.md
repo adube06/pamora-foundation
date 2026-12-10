@@ -1,6 +1,6 @@
 # Insights Domain PRD
 
-**Version:** 1.0.0
+**Version:** 1.1.0
 
 **Status:** Approved
 
@@ -146,6 +146,12 @@ Acceptance Criteria:
 
 Display funding and spending indicators in near real time.
 
+Acceptance Criteria:
+
+* Every member sees what was received, the target, what is still to raise and the funding progress (Finance PRD FR-006, ADR-049); the budget status and planned figures beyond these stay with people who may see the budget.
+* Money received and money spent are shown per week for the last 12 weeks, each week starting on Monday. Reversals count in the week they were recorded, so a corrected entry nets out.
+* The last five payments and expenses are listed only for people who may see the budget.
+
 ---
 
 ## FR-003 — Participation Dashboard
@@ -173,6 +179,22 @@ Historical reports remain immutable.
 Display contextual recommendations based on current data.
 
 Recommendations must explain why they are shown.
+
+---
+
+## FR-007 — Occasion Overview
+
+The Overview is the occasion's dashboard: one screen that brings FR-001 to FR-004 and FR-006 together, with what to do next. Its layout is in [Screen Specifications](../../03-design/04-screen-specifications.md#occasion-overview).
+
+Acceptance Criteria:
+
+* It shows the date and a countdown, key figures for readiness, money, tasks, committee and vendors, money in and out per week, the recommendations, and the next five open tasks (overdue first, then by due date).
+* Next up lists open and in-progress tasks only, each with its due date and who it is assigned to; every member sees it, as every member sees the Planning section.
+* It offers one primary action, chosen by the stage and what the person may do: Invite committee in Draft; Record payment in Planning or Active before the day; Mark as completed once the day has passed; Add task when the person may not do the first choice.
+* Editing the occasion's details opens over the Overview instead of filling it; Mark as completed, Archive and Cancel sit in a menu.
+* Each figure links to the section it summarises.
+* The web and the app show the same figures, from the same rules.
+* It reads and never changes business data (ADR-008).
 
 ---
 

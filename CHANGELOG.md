@@ -498,3 +498,14 @@ Integration settings managed by super admins.
 
 * Finance PRD 1.7.0 — §4: Budget Item fields and rules, Expense may name its budget item, a budget may be made with no planned amount. §5: Still to Raise and Still to Pay. FR-001 acceptance criteria (categories are added, not edited; items' total against the plan; Excel download). FR-002 acceptance criteria. FR-005: booking expenses name the vendor and link to the booking's item; an expense may name its item. FR-006: the Budget part and the target for every member. §7 Funding Progress counts pledges once; §8 Budget Status defined. ADR-048 marked as amended by ADR-049.
 * People PRD 1.9.0 — Seeing the money: every member also sees the target and what is still to raise.
+
+---
+
+## [2.27.0] — 2026-12-10
+
+### Changed
+
+* Insights PRD 1.1.0 — FR-002 acceptance criteria: every member sees the target and funding progress; money in and out per week for 12 weeks; recent payments and expenses only for people who may see the budget. New FR-007 Occasion Overview: the dashboard that brings readiness, money, tasks, committee and vendors together with the countdown, needs attention, next up and one primary action chosen by the stage.
+* Design System 1.1.0 — radius values; elevation levels (Card and Raised, none in dark); occasion cover colors per type, with the funeral cover never festive; chart colors for money in and out, validated in both themes; the web line icon set; the occasion workspace sidebar on desktop.
+* Screen Specifications 0.2.0 — My Occasions and Occasion Overview.
+* Components 0.2.0 — the component catalog: workspace shell, occasion cover, countdown, stat tile, progress ring, money chart, icon, side panel.

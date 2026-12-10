@@ -1,6 +1,6 @@
 # Pamora Design System
 
-**Version:** 1.0.0
+**Version:** 1.1.0
 
 **Status:** Mandatory
 
@@ -60,6 +60,29 @@ Examples:
 
 Color values should be defined in a shared token source.
 
+### Occasion Cover Colors
+
+Each occasion type has a cover gradient, used on its workspace hero and its card in "My occasions" (web `--color-cover-*`, app `OccasionType.coverGradient`):
+
+| Type | Start | End | Why |
+|---|---|---|---|
+| Wedding | `#0E6A73` | `#083F49` | Brand teal |
+| Birthday | `#C9861A` | `#8A4B08` | Warm gold |
+| Funeral | `#52636B` | `#263238` | Muted slate, so a memorial never reads as festive |
+
+Text on a cover is white; the gold accent (`#F2C14E` with `#2A1C00` text) marks the single most important fact on it, the countdown. A funeral cover never uses the gold accent or celebratory motifs.
+
+### Chart Colors
+
+Charts compare money in with money out. The two series colors are validated for color-blind separation, lightness, chroma and contrast against each theme's surface:
+
+| Series | Light | Dark |
+|---|---|---|
+| Money in | `#008C99` | `#22A0A8` |
+| Money out | `#C47A00` | `#CF8F1D` |
+
+Status colors (success, warning, error) are never used as series colors. Every chart has a legend and a text equivalent (a table or a written summary).
+
 ---
 
 ## Typography Tokens
@@ -112,13 +135,13 @@ Avoid arbitrary spacing values.
 
 ## Radius Tokens
 
-Examples:
-
-* Small
-* Medium
-* Large
-* Extra Large
-* Pill
+| Token | Value | Used for |
+|---|---|---|
+| Small | 8 | Chips, small buttons |
+| Medium | 12 | Inputs, buttons, list rows |
+| Large | 16 | Cards |
+| Extra Large | 24 | Hero surfaces, dashboard tiles, the workspace sidebar |
+| Pill | 999 | Badges, progress bars, the active sidebar item |
 
 Maintain consistency across all components.
 
@@ -128,13 +151,14 @@ Maintain consistency across all components.
 
 Use predefined elevation levels.
 
-Examples:
+| Level | Shadow (light theme) | Used for |
+|---|---|---|
+| 0 | None | Flat surfaces, rows inside a card |
+| 1 — Card | `0 4px 16px` primary at 6% | Resting cards and dashboard tiles |
+| 2 — Raised | `0 10px 24px` primary at 12% | Hero surfaces |
+| Modal | Platform default | Dialogs and side panels |
 
-* Level 0
-* Level 1
-* Level 2
-* Level 3
-* Modal
+The dark theme uses no shadows; surfaces are separated by their border and background.
 
 Avoid excessive shadows.
 
@@ -237,7 +261,7 @@ Avoid placeholder-only labels.
 
 # Icons
 
-Use a single icon library consistently.
+Use a single icon library consistently: Material outlined icons in the app; on the web, Pamora's own line icon set (24 grid, 1.75 stroke, round caps), kept in one component.
 
 Icons should communicate meaning, not decoration.
 
@@ -254,6 +278,12 @@ Navigation patterns:
 * Context Menus
 
 Navigation should remain predictable across products.
+
+### Occasion Workspace Navigation
+
+* Desktop (1024 and wider): a sidebar on the left in the brand gradient, holding the current occasion with a way back to all occasions, the workspace sections with icons, and the signed-in user. The active section is a light pill joined to the content.
+* Smaller screens: the top bar stays, and the sections are tabs with icons that scroll sideways.
+* The app keeps its cover header and section tabs.
 
 ---
 

@@ -1,8 +1,8 @@
 # Components
 
-**Version:** 0.1.0
+**Version:** 0.2.0
 
-**Status:** Draft — Pending
+**Status:** Draft — In progress
 
 **Stability:** Controlled
 
@@ -16,7 +16,18 @@ This document is intended to catalog the shared UI component library (buttons, c
 
 # Current State
 
-Not yet authored. Components should be documented once the Design System's foundational tokens (color, type, spacing) are approved.
+Components are documented as they are built. Each uses only Design System tokens.
+
+| Component | Web | App | What it is |
+|---|---|---|---|
+| Workspace shell | `OccasionWorkspaceLayout` | `OccasionDetailScreen` | Sidebar (desktop) or icon tabs (smaller screens) around an occasion's sections |
+| Occasion cover | `OccasionCover` | `OccasionCover` | The type's gradient, faded motif and rings, with content laid over it |
+| Countdown | `Countdown` | `formatCountdown` | Days to or since the occasion's date |
+| Stat tile | `StatTile` | `_StatTile` | A key figure with a progress ring, a caption and a link to its section |
+| Progress ring | `ProgressRing` | `ProgressRing` | A 0–100 ring in a given color, value in the middle |
+| Money chart | `MoneyChart` | `MoneyChart` | Weekly money in and out (Chart Colors), with legend, hover values and a text total |
+| Icon | `Icon` | Material outlined | The single icon set |
+| Side panel | `SidePanel` | Bottom sheet or full screen | A form opened over the page |
 
 ---
 
