@@ -456,3 +456,11 @@ Integration settings managed by super admins.
 ### Changed
 
 * Finance PRD 1.3.0 — FR-003c, from a real committee pledge list: headings are found below a title; S/N, balance and total rows are left out; a phone shared by different names is left out of those lines; a paid column brings in what each person paid that Pamora has not recorded, as payments, so re-importing an updated list counts nothing twice; an unchanged pledge needs no replacing.
+
+---
+
+## [2.23.0] — 2026-12-10
+
+### Changed
+
+* Finance PRD 1.4.0 — FR-003e: working the contributor list like the committee's own sheet: search, filters (including "To confirm"), sorting, totals, a person's details with their pledges, payments and actions; the committee can change a pledge's amount, which confirms it; cancelling asks first; committee-recorded pledges are Confirmed; people are chosen by typing. FR-006: the Finance page opens on pledged, received and still owed, budget or not, then Contributors, Payments, and Budget and expenses one at a time, in Swahili and English.

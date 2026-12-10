@@ -1,6 +1,6 @@
 # Finance Domain PRD
 
-**Version:** 1.3.0
+**Version:** 1.4.0
 
 **Status:** Approved
 
@@ -250,6 +250,21 @@ Acceptance criteria:
 * Those who may record pledges can merge two Contributors who are the same person ("Same person"): pledges and payments move to the one kept, a missing phone is filled in from the other, and the other is removed. Two committee members cannot be merged; when one of the two is on the committee, they are the one kept.
 * Pledging never adds anyone to the committee: committee roles grant powers. The committee can invite people from the contributor list instead (People PRD FR-001c); when they join, they keep their Contributor record and pledges.
 
+## FR-003e — Working the Contributor List
+
+The committee works from the contributor list the way it works from its own sheet: find a person, see where they stand, and record what happened.
+
+Acceptance criteria:
+
+* The list reads like the committee's sheet: name, pledged, paid, still owes and status, with a total row for the people shown. It is searched by any part of a name or phone number, filtered (Everyone, To confirm, Not pledged yet, Still owing, Paid in full), sorted (committee first, name, owes the most, pledged the most, paid the most), and shown 50 at a time.
+* "To confirm" lists those who pledged themselves and wait for the committee; it appears only when someone does.
+* Opening a person shows their pledges and payments, and the actions for them: record a payment (filled in with what they still owe), record a pledge or change the one they have, confirm a pending pledge, cancel a pledge, and send or copy their pledge link. Editing, "Same person", "Not contributing" and removing are kept apart under More.
+* Those who may record pledges can change the amount of a pending or confirmed pledge. It becomes Confirmed, and PledgeChanged records who changed it. A cancelled or expired pledge is not changed; a new pledge is recorded instead.
+* Cancelling a pledge asks first. A pledge's status never changes from a single tap.
+* A pledge the committee records is Confirmed: the committee heard it. Only pledges people make themselves wait for confirming.
+* A person is chosen by typing part of their name or phone. Adding someone new is a deliberate choice, never the default.
+* Dates start at today. Amounts show thousands separators while they are typed.
+
 ---
 
 ## FR-004 — Record Contribution
@@ -278,6 +293,10 @@ Expenses immediately update summaries.
 Financial summaries are calculated dynamically.
 
 They must never become the primary source of truth.
+
+The Finance page opens on the figures a committee asks first, whether or not there is a budget: pledged, received and still owed, how many people have pledged, and the share of the pledges received. Like pledges and contributions, these are open to every member.
+
+Below them the page shows one part at a time: Contributors (the default), Payments, and Budget and expenses (only for those who may see the budget). The address keeps the part open, so a refresh or a shared link returns to it. Every word on the page is in Swahili and English (ADR-039).
 
 ---
 
