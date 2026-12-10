@@ -1,6 +1,6 @@
 # Finance Domain PRD
 
-**Version:** 1.1.0
+**Version:** 1.2.0
 
 **Status:** Approved
 
@@ -223,6 +223,29 @@ The committee sees every Contributor with what they pledged, paid and still owe,
 
 Those who may edit the budget set an optional minimum per person, the date pledging closes, the contribution deadline, and how to pay. The deadline never stops a contribution from being recorded (ADR-046 §5).
 
+## FR-003c — Import and Export Pledges
+
+Those who may record pledges can import pledges already written down (for example in the meeting notebook) from an Excel (.xlsx) or CSV file, or pasted lines, and download the contributor list as Excel.
+
+Acceptance criteria:
+
+* Columns are found by their headings in Swahili or English (Jina/Name, Simu/Phone, Kiasi/Ahadi/Amount, Tarehe/Date, Maelezo/Note). A list without headings is read as Name, Phone, Amount.
+* Every line is shown as Pamora understood it before anything is saved. Nothing is saved until the organiser confirms, and then either every chosen line is saved or none is.
+* Each line is matched to a Contributor so no one is entered twice: first by phone; with no phone, by a name that matches exactly one Contributor, which the organiser confirms ("Is this Juma Ali (Committee)?") or declines to add a new person. A line matching no one adds a new Contributor.
+* A Contributor who already has a pending or confirmed pledge is flagged with its amount and skipped unless the organiser chooses to replace it.
+* A line without a name, without a valid amount, or repeating a phone already in the list cannot be imported, and the reason is shown. An amount below the minimum is a warning only.
+* Imported pledges are Confirmed: the committee recorded them. Pledging having closed does not block an import.
+* At most 1000 lines per import.
+* The download holds, per Contributor: name, phone, whether on the committee, pledged, whether the pledge is confirmed, paid, still owed, and status. It holds phone numbers, so only those who may record pledges can download it.
+* Importing contributions (payments) is a later enhancement.
+
+## FR-003d — No Duplicate Contributors
+
+* A phone number appears once per Occasion; committee members are Contributors, so adding or importing a committee member's number reuses them.
+* Adding a Contributor whose name matches someone already on the list asks "Is this the same person as …?" before saving; the organiser either cancels or confirms it is a different person.
+* Those who may record pledges can merge two Contributors who are the same person ("Same person"): pledges and payments move to the one kept, a missing phone is filled in from the other, and the other is removed. Two committee members cannot be merged; when one of the two is on the committee, they are the one kept.
+* Pledging never adds anyone to the committee: committee roles grant powers. The committee can invite people from the contributor list instead (People PRD FR-001c); when they join, they keep their Contributor record and pledges.
+
 ---
 
 ## FR-004 — Record Contribution
@@ -296,6 +319,8 @@ The Finance Domain emits:
 * ContributorUpdated
 * ContributorRemoved
 * ContributionRulesUpdated
+* PledgesImported
+* ContributorsMerged
 * ContributionReceived
 * ExpenseRecorded
 * BudgetExceeded
@@ -330,7 +355,7 @@ Capabilities include:
 
 * View Budget
 * Edit Budget
-* Record Pledges (also: manage Contributors and share pledge links; confirm pledges Contributors made themselves)
+* Record Pledges (also: manage, merge and download Contributors, import pledges, and share pledge links; confirm pledges Contributors made themselves)
 * Record Contributions
 * Record Expenses
 

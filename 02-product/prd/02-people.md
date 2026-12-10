@@ -1,6 +1,6 @@
 # People Domain PRD
 
-**Version:** 1.6.0
+**Version:** 1.7.0
 
 **Status:** Approved
 
@@ -134,6 +134,18 @@ Acceptance Criteria:
 * Each person chosen gets an ordinary invitation, exactly as under FR-001. Either everyone chosen is invited, or no one is.
 * At most 200 people per import.
 * The committee can be downloaded as an Excel list with name, phone, role and status: joined, invited, or waiting for approval. The list imports back as it is. It holds everyone's phone number, so only members who may invite can download it.
+
+## FR-001c — Invite from the Contributor List
+
+An organiser who may invite can choose people from the occasion's contributor list (Finance PRD FR-003a) instead of typing their names and numbers again.
+
+Acceptance Criteria:
+
+* The list shows contributors not on the committee, in the same checklist as FR-001b, with Select all. Nobody is chosen at first: contributing does not make anyone a committee member.
+* Contributors without a usable phone, or already invited, cannot be chosen, and the reason is shown.
+* Each person chosen gets an ordinary invitation with the role the organiser picks (Member by default), exactly as under FR-001. Either everyone chosen is invited, or no one is.
+* When they join, the contributor record is linked to them by phone, so their pledges stay with them and no one appears twice.
+* People reads the contributor list through a Finance read service; Finance never adds anyone to the committee (ADR-006).
 
 ---
 
