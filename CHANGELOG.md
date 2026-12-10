@@ -448,3 +448,11 @@ Integration settings managed by super admins.
 
 * Finance PRD 1.2.0 — FR-003c: import pledges from Excel or pasted lines, matched to contributors by phone or a confirmed name, imported as Confirmed; download the contributor list. FR-003d: no duplicate contributors — a same-name check when adding, and merging two records of the same person; pledging never adds anyone to the committee. New events PledgesImported and ContributorsMerged.
 * People PRD 1.7.0 — FR-001c: invite people from the contributor list, in the import checklist, none chosen at first.
+
+---
+
+## [2.22.0] — 2026-12-10
+
+### Changed
+
+* Finance PRD 1.3.0 — FR-003c, from a real committee pledge list: headings are found below a title; S/N, balance and total rows are left out; a phone shared by different names is left out of those lines; a paid column brings in what each person paid that Pamora has not recorded, as payments, so re-importing an updated list counts nothing twice; an unchanged pledge needs no replacing.

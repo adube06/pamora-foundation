@@ -1,6 +1,6 @@
 # Finance Domain PRD
 
-**Version:** 1.2.0
+**Version:** 1.3.0
 
 **Status:** Approved
 
@@ -229,15 +229,19 @@ Those who may record pledges can import pledges already written down (for exampl
 
 Acceptance criteria:
 
-* Columns are found by their headings in Swahili or English (Jina/Name, Simu/Phone, Kiasi/Ahadi/Amount, Tarehe/Date, Maelezo/Note). A list without headings is read as Name, Phone, Amount.
+* Columns are found by their headings in Swahili or English (Jina/Name, Simu/Phone, Ahadi/Kiasi/Amount, Alicholipa/Alichopunguza/Paid, Tarehe/Date, Maelezo/Note), in any of the first ten rows, so a title above them is fine. A list without headings is read as Name, Phone, Amount.
+* A numbering column (S/N), a balance column (Kilichobaki/Balance) and a total row (Jumla/Total) are left out: Pamora works out balances and totals itself.
 * Every line is shown as Pamora understood it before anything is saved. Nothing is saved until the organiser confirms, and then either every chosen line is saved or none is.
 * Each line is matched to a Contributor so no one is entered twice: first by phone; with no phone, by a name that matches exactly one Contributor, which the organiser confirms ("Is this Juma Ali (Committee)?") or declines to add a new person. A line matching no one adds a new Contributor.
 * A Contributor who already has a pending or confirmed pledge is flagged with its amount and skipped unless the organiser chooses to replace it.
-* A line without a name, without a valid amount, or repeating a phone already in the list cannot be imported, and the reason is shown. An amount below the minimum is a warning only.
+* A line without a name, without a pledge or paid amount, with an amount that is not a number, or repeating a person already in the list cannot be imported, and the reason is shown. An amount below the minimum is a warning only.
+* A phone number written on lines with different names (often the organiser's own number, used as filler) belongs to none of them: it is left out of those lines, with a note, and is never used to match them.
+* When the list keeps what each person paid, that amount is what they paid so far. Only what Pamora has not already recorded for them is added, as a payment (a Contribution, method Other, dated the day of the import), recorded like any payment typed in. Importing an updated list again never counts a payment twice. A line may be a payment only, with no pledge.
+* A pledge equal to the one the Contributor already has is no change and needs no replacing.
 * Imported pledges are Confirmed: the committee recorded them. Pledging having closed does not block an import.
 * At most 1000 lines per import.
 * The download holds, per Contributor: name, phone, whether on the committee, pledged, whether the pledge is confirmed, paid, still owed, and status. It holds phone numbers, so only those who may record pledges can download it.
-* Importing contributions (payments) is a later enhancement.
+* Importing payments from a list of payments alone (with their own dates and methods) is a later enhancement.
 
 ## FR-003d — No Duplicate Contributors
 
