@@ -205,8 +205,10 @@ Manage financial activities related to an Occasion.
 
 * Budget
 * Budget Category
+* Contributor (ADR-046)
 * Contribution
 * Pledge
+* Contribution Rules (ADR-046)
 * Expense
 * Financial Summary
 
@@ -223,7 +225,7 @@ Manage financial activities related to an Occasion.
 
 ## Payment Processing
 
-Payment gateways integrate with this domain but do not define it.
+Payment gateways integrate with this domain but do not define it. Payments through a provider go straight to the family's own account; Pamora never holds funds (ADR-047).
 
 ---
 

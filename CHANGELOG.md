@@ -423,3 +423,19 @@ Integration settings managed by super admins.
 * People PRD 1.6.0 — §4 and FR-004: kamati ndogo replace responsibilities; §7: the committee roles and who sees the budget; §9: kamati ndogo events (ADR-045).
 * ADR-044 — header and §1 note the amendment by ADR-045.
 * Domain Model — People owns Kamati Ndogo (ADR-045).
+
+---
+
+## [2.20.0] — 2026-12-10
+
+### Added
+
+* ADR-046 — Contributors, Pledge Links and Contribution Rules (Accepted). Finance keeps a list of contributors: committee members join it automatically, and others are added by the committee. Each contributor has a personal pledge link, sent from the organiser's WhatsApp, where they make or change a pending pledge. Each occasion can set a minimum per person (never a maximum), the date pledging closes, a contribution deadline that never blocks contributions, and how to pay.
+* ADR-047 — Contribution Payments Go to the Family's Own Account (Accepted). Pamora never holds funds; provider-confirmed payments are recorded as contributions automatically. The provider is chosen later, and the Payments channel stays off until then. Amends ADR-034 §8.
+
+### Changed
+
+* Finance PRD 1.1.0 — Contributor and Contribution Rules entities; FR-003 acceptance criteria; FR-003a contributor list; FR-003b contribution rules; new events; permissions (ADR-046, ADR-047).
+* ADR-034 — header and §8 note the amendment by ADR-047.
+* ADR-027 — header points to ADR-046 and ADR-047.
+* Domain Model — Finance owns Contributor and Contribution Rules; payments go to the family's own account.

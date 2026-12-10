@@ -1,6 +1,6 @@
 # Finance Domain PRD
 
-**Version:** 1.0.0
+**Version:** 1.1.0
 
 **Status:** Approved
 
@@ -37,8 +37,10 @@ The Finance Domain owns:
 * Budget
 * Budget Categories
 * Budget Items
+* Contributors (ADR-046)
 * Pledges
 * Contributions
+* Contribution Rules (ADR-046)
 * Expenses
 * Financial Summary
 
@@ -104,9 +106,23 @@ TZS 800,000
 
 ---
 
+## Contributor (Mchangiaji)
+
+A person expected to contribute to an Occasion: a name and, usually, a phone number, unique per Occasion. Committee members are added automatically; others are added by the committee, one by one or from a list. Being a Contributor gives no access to the Occasion. A Contributor may be marked *Not contributing*. See [ADR-046](../../06-decisions/ADR-046-contributors-pledge-links-and-contribution-rules.md).
+
+---
+
+## Contribution Rules
+
+Optional, per Occasion: a minimum per person (never a maximum), the date pledging closes, the contribution deadline (shown, never enforced), and how to pay (ADR-046 §5).
+
+---
+
 ## Pledge
 
 Represents a commitment to contribute.
+
+Every Pledge belongs to a Contributor. It is made either by the committee or by the Contributor themself, through their personal pledge link or "My pledge" (ADR-046 §4).
 
 A Pledge is not confirmation that money has been received.
 
@@ -130,7 +146,7 @@ Possible sources:
 * Cash
 * Card (Future)
 
-Every Contribution may reference a Pledge but is not required to.
+Every Contribution may reference a Pledge but is not required to. Every Contribution belongs to a Contributor; people who never pledged contribute normally.
 
 ---
 
@@ -191,6 +207,21 @@ Authorized users may add Budget Items.
 Users may record financial promises.
 
 Pledges should appear immediately within funding progress.
+
+Acceptance criteria (ADR-046):
+
+* A pledge is recorded by choosing a Contributor; their name and phone are filled in. Typing a new name adds a Contributor, reusing one with the same phone.
+* Each Contributor has a personal pledge link, shared from the organiser's WhatsApp. The page needs no account and shows only the occasion, the Contributor's own pledges and payments, the rules and how to pay.
+* A pledge made through the link or "My pledge" is Pending, must reach the minimum, and can be changed by the Contributor until it is confirmed.
+* After pledging closes, the link accepts no new or changed pledges; the committee can still record late ones.
+
+## FR-003a — Contributor List
+
+The committee sees every Contributor with what they pledged, paid and still owe, and their status (Not pledged yet, Pledged, Paid part, Paid in full, Not contributing). Committee members appear automatically; others are added one by one or from an Excel file or pasted lines. Those who may record pledges manage the list and share links (ADR-046 §1, §6).
+
+## FR-003b — Contribution Rules
+
+Those who may edit the budget set an optional minimum per person, the date pledging closes, the contribution deadline, and how to pay. The deadline never stops a contribution from being recorded (ADR-046 §5).
 
 ---
 
@@ -258,7 +289,13 @@ The Finance Domain emits:
 
 * BudgetCreated
 * BudgetUpdated
-* PledgeRecorded
+* PledgeRecorded (made by the committee or by the Contributor)
+* PledgeChanged
+* PledgeLinkShared
+* ContributorAdded
+* ContributorUpdated
+* ContributorRemoved
+* ContributionRulesUpdated
 * ContributionReceived
 * ExpenseRecorded
 * BudgetExceeded
@@ -293,8 +330,11 @@ Capabilities include:
 
 * View Budget
 * Edit Budget
+* Record Pledges (also: manage Contributors and share pledge links; confirm pledges Contributors made themselves)
 * Record Contributions
 * Record Expenses
+
+Contribution Rules are set with Edit Budget. Contributors and pledges are visible to every member, like contributions (ADR-046 §6).
 * Export Reports
 
 Permission decisions are based on Occasion Membership.
@@ -330,7 +370,7 @@ The Finance Domain succeeds when users can immediately understand:
 
 Future capabilities may include:
 
-* Integrated Mobile Money
+* Integrated Mobile Money, paid straight to the family's own account ([ADR-047](../../06-decisions/ADR-047-contribution-payments-to-the-familys-own-account.md))
 * Bank Integration
 * Automatic Payment Reconciliation
 * Installment Contributions
@@ -402,6 +442,8 @@ See [ADR-004](../../06-decisions/ADR-004-financial-ledger-architecture.md).
 
 # Related Documents
 
+* [ADR-046 — Contributors, Pledge Links and Contribution Rules](../../06-decisions/ADR-046-contributors-pledge-links-and-contribution-rules.md)
+* [ADR-047 — Contribution Payments Go to the Family's Own Account](../../06-decisions/ADR-047-contribution-payments-to-the-familys-own-account.md)
 * Occasion PRD
 * Planning PRD
 * Marketplace PRD

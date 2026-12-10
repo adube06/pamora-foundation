@@ -6,6 +6,8 @@
 
 **Domain(s):** Finance
 
+**See also:** ADR-046 (contributors may state their own pledges; contributions stay manually recorded), ADR-047 (payments through a provider go to the family's own account and are recorded automatically; manual recording stays for everything else)
+
 ---
 
 # Context

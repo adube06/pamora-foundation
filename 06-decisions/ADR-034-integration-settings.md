@@ -6,6 +6,8 @@
 
 **Domain(s):** Integrations (Supporting Technical Domain); touches Identity (administrators) and the Security Standards
 
+**Amended by:** ADR-047 (§8: the payments decision, money goes to the family's own account)
+
 ---
 
 # Context
@@ -81,6 +83,8 @@ AI features read their availability from the Integrations domain; they never ass
 ## 8. Payments are not unlocked by this ADR
 
 This ADR covers *how* a payment provider would be configured, but **does not authorize collecting or moving money**. ADR-027 stands: until a separate ADR decides how Pamora handles payments (who holds funds, licensing, reconciliation, refunds), the Payments channel shows *"Payments are recorded manually"* and cannot be switched on.
+
+> **Amended by ADR-047:** that decision is ADR-047. Contribution payments go straight to the family's own account, and Pamora never holds funds. The channel can be configured, but stays off until a provider is chosen and its adapter passes in sandbox (ADR-047 §6).
 
 ## 9. Platform settings use the same rules
 
