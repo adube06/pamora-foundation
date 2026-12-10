@@ -1,6 +1,6 @@
 # People Domain PRD
 
-**Version:** 1.2.0
+**Version:** 1.3.0
 
 **Status:** Approved
 
@@ -112,6 +112,23 @@ Acceptance Criteria:
 * Sharing recorded as "shared by hand", with who and when.
 * Invitation can be resent or revoked.
 * Audit entry generated.
+
+---
+
+## FR-001a — Copy a Committee
+
+An organiser who may invite can copy the committee of another of their occasions instead of inviting people one by one. They see that committee as a checklist, with each person's name, phone number and role there. They choose who to invite and the role for each person here.
+
+Acceptance Criteria:
+
+* Only occasions the organiser belongs to can be copied from. Their committee, phone numbers included, is already visible to the organiser.
+* These people cannot be chosen, and the reason is shown: the organiser themselves, anyone already on this committee or already invited (matched by account or phone), and anyone with no phone number on record.
+* Host and Guest are not offered as roles.
+* Each person chosen gets an ordinary invitation, exactly as under FR-001. It is shared on WhatsApp, accepted, then approved (FR-002, FR-002a). Copying grants nobody anything.
+* Either everyone chosen is invited, or no one is. The organiser is told who could not be invited and why.
+* Tasks, responsibilities and notes are not copied.
+
+Importing a committee from phone contacts or from a spreadsheet is planned to use the same checklist.
 
 ---
 
