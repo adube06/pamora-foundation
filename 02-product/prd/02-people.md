@@ -1,6 +1,6 @@
 # People Domain PRD
 
-**Version:** 1.7.0
+**Version:** 1.8.0
 
 **Status:** Approved
 
@@ -274,7 +274,7 @@ Illustrative categories:
 
 **Roles in plain words.** Each role is described in one sentence of what it may do, shown wherever a role is chosen or explained: the invite form, a role change, the committee page, and the invitation page. Each sentence must match the role's permissions. A test checks them against each other.
 
-**Seeing the money.** Every member sees pledges and contributions (Product Philosophy Principle 6). The budget and expenses (`finance.view_budget`) are seen by the Host, Treasurer, Chairperson, Vice Chairperson and Secretary. Recording money and editing the budget stay with the Host and Treasurer.
+**Seeing the money.** Every member sees pledges and contributions (Product Philosophy Principle 6). Every member also sees the total spent and the money in hand (ADR-048 §5). The budget and the expenses themselves (`finance.view_budget`) are seen by the Host, Treasurer, Chairperson, Vice Chairperson and Secretary. Recording money and editing the budget stay with the Host and Treasurer.
 
 Responsibilities describe **what someone does**.
 

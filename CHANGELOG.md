@@ -472,3 +472,16 @@ Integration settings managed by super admins.
 ### Changed
 
 * Finance PRD 1.5.0 — FR-004: a payment may carry its reference code, which is never used twice; the same person, amount and day asks before saving; every payment shows who recorded it and whether it came from an imported list. New FR-004a: a wrong payment is reversed by an entry of the opposite amount, never edited or deleted; reversals send no message, and a card is withdrawn only when it was the wrong person or the money never came and no tier is still reached. FR-006: the Payments part shows totals by method, grouping by day, search, filters, an Excel download and whether the thank-you was sent. New event ContributionReversed.
+
+---
+
+## [2.25.0] — 2026-12-10
+
+### Added
+
+* ADR-048 — Corrections by Reversal, and Spending Without a Plan: contributions and expenses are corrected by an opposite entry, never edited; what each entry carries (reference codes, source, and for expenses what it was for, who was paid, how, and receipts); a budget's planned amount is optional and the first expense creates the budget; categories can be added while recording an expense; every member sees the total spent and the money in hand. Records the Contribution fields and ContributionReversed added in 2.24.0.
+
+### Changed
+
+* Finance PRD 1.6.0 — §4: Budget planned amount optional; categories can be added; Expense carries what it was for, payee, method, reference, source and receipts. §5: Money in Hand. FR-005 acceptance criteria; new FR-005a Correcting an Expense; FR-006: an Expenses part and a Budget part, and the total spent and money in hand for every member. New event ExpenseReversed.
+* People PRD 1.8.0 — Seeing the money: every member sees the total spent and the money in hand.

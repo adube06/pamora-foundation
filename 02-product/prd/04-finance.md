@@ -1,6 +1,6 @@
 # Finance Domain PRD
 
-**Version:** 1.5.0
+**Version:** 1.6.0
 
 **Status:** Approved
 
@@ -70,6 +70,8 @@ Stored attributes:
 * Created By
 * Created At
 
+The Planned Amount is optional. When an Occasion has no Budget, its first Expense creates one, with the default categories and no Planned Amount; percentages and the Budget Status are shown only once a Planned Amount is set (ADR-048 §3).
+
 A Budget has many Budget Categories (a separate entity, see below) — Categories are a relationship, not a field on Budget.
 
 Current Spending, Remaining Balance, Total Received, and Total Expense are **not** stored on Budget. They are derived values, calculated at read time from Budget Items, Pledges, Contributions, and Expenses, per the ledger-first architecture below (see ADR-004). Storing them here would contradict that architecture.
@@ -88,7 +90,7 @@ Examples:
 * Entertainment
 * Miscellaneous
 
-Categories remain configurable.
+Every Budget starts with these. Whoever records expenses may add a category while recording one; categories are not renamed or removed, so past expenses keep theirs (ADR-048 §4).
 
 ---
 
@@ -148,7 +150,7 @@ Possible sources:
 
 Every Contribution may reference a Pledge but is not required to. Every Contribution belongs to a Contributor; people who never pledged contribute normally.
 
-A Contribution may carry the payment's reference code (the M-Pesa, Tigo Pesa or bank transaction code) and records where it came from: typed in, or brought in from an imported list. A Contribution is never edited or deleted; a wrong one is reversed by a new entry (FR-004a, ADR-004).
+A Contribution may carry the payment's reference code (the M-Pesa, Tigo Pesa or bank transaction code) and records where it came from: typed in, or brought in from an imported list. A Contribution is never edited or deleted; a wrong one is reversed by a new entry (FR-004a, ADR-004, ADR-048).
 
 ---
 
@@ -161,8 +163,10 @@ Required fields include:
 * Amount
 * Category
 * Date
-* Description
+* What it was for
 * Recorded By
+
+An Expense may also carry who was paid, how it was paid (cash, mobile money, bank transfer, other), the payment's reference code, and receipt photos (Media assets, seen only by those who may see the budget). It records where it came from: typed in, or from a vendor booking's payment (ADR-030 §9). An Expense is never edited or deleted; a wrong one is reversed by a new entry (FR-005a, ADR-048).
 
 ---
 
@@ -174,6 +178,7 @@ The dashboard should always display:
 * Total Pledged
 * Total Received
 * Total Expenses
+* Money in Hand (received, less spent)
 * Remaining Budget
 * Funding Progress
 * Spending Progress
@@ -306,6 +311,25 @@ Authorized users may record spending.
 
 Expenses immediately update summaries.
 
+Acceptance criteria:
+
+* An expense records its category, amount, date and what it was for; who was paid, how it was paid, the reference code and a receipt photo are optional. The category is chosen, never pre-selected.
+* Spending can be recorded before any budget exists: the first expense creates the budget, with no planned amount (ADR-048 §3).
+* A new category can be added while recording an expense.
+* A reference code is stored in capitals without spaces and is never used twice by expenses that still stand. An expense in the same category, of the same amount, on the same day as one that still stands asks "Is this the same expense?" before saving.
+* Every expense shows who recorded it and whether it has a receipt. An expense Pamora recorded from a booking's payment says so.
+
+## FR-005a — Correcting an Expense
+
+An expense recorded by mistake is never edited or deleted: it is reversed (ADR-004, ADR-048).
+
+Acceptance criteria:
+
+* Those who may record expenses can mark an expense as wrong, choosing why: the amount was wrong, the category was wrong, it was recorded twice, or it did not happen. A note is optional.
+* Reversing adds an entry of the opposite amount, linked to the expense it reverses, dated the day of the reversal and recorded by whoever reversed it. Every total counts both. The right expense, if any, is then recorded as usual; a wrong category is fixed this way.
+* A reversed expense stays on the list, struck through, with the reason. A reversal cannot itself be reversed, and an expense is reversed only once.
+* An expense recorded from a booking's payment is corrected on the booking, not here.
+
 ---
 
 ## FR-006 — Financial Summary
@@ -318,7 +342,11 @@ The Finance page opens on the figures a committee asks first, whether or not the
 
 The Payments part shows the total and how much came by each method (cash, mobile money, bank, other, and from an imported list), so the treasurer can check them against the cash held and the accounts. Payments are grouped by day and can be searched by name, phone or reference code, filtered by date and method, and downloaded as Excel. Opening a payment's person shows their details (FR-003e). Each payment shows whether its thank-you message was sent.
 
-Below them the page shows one part at a time: Contributors (the default), Payments, and Budget and expenses (only for those who may see the budget). The address keeps the part open, so a refresh or a shared link returns to it. Every word on the page is in Swahili and English (ADR-039).
+The Finance page's opening figures also show, to every member, the total spent and the money in hand (ADR-048 §5).
+
+The Expenses part shows the total spent and the money in hand, by how it was paid; the total for each category beside what was planned for it, marking categories over their plan; and the expenses grouped by day. Expenses can be searched by what they were for, who was paid or reference code, filtered by date, category and method, and downloaded as Excel. The Budget part shows the planned amount (or a way to set it), and each category's planned and spent amounts with its budget items.
+
+Below them the page shows one part at a time: Contributors (the default), Payments, Expenses and Budget (the last two only for those who may see the budget). The address keeps the part open, so a refresh or a shared link returns to it. Every word on the page is in Swahili and English (ADR-039).
 
 ---
 
@@ -369,6 +397,7 @@ The Finance Domain emits:
 * ContributionReceived
 * ContributionReversed
 * ExpenseRecorded
+* ExpenseReversed (ADR-048; ContributionReversed likewise)
 * BudgetExceeded
 * FundingGoalReached
 
@@ -405,7 +434,7 @@ Capabilities include:
 * Record Contributions
 * Record Expenses
 
-Contribution Rules are set with Edit Budget. Contributors and pledges are visible to every member, like contributions (ADR-046 §6).
+Contribution Rules are set with Edit Budget. Contributors and pledges are visible to every member, like contributions (ADR-046 §6). Every member also sees the total spent and the money in hand; the expenses themselves, their receipts and the budget stay with View Budget (ADR-048 §5).
 * Export Reports
 
 Permission decisions are based on Occasion Membership.
