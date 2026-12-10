@@ -1,6 +1,6 @@
 # People Domain PRD
 
-**Version:** 1.4.0
+**Version:** 1.5.0
 
 **Status:** Approved
 
@@ -192,6 +192,20 @@ Historical records remain intact.
 
 ---
 
+## FR-005a — Leave the Committee
+
+A member may leave the committee on their own, at any stage of the Occasion, including after it is completed.
+
+Acceptance Criteria:
+
+* The membership ends as it does when a member is removed (FR-005). Their unfinished tasks become unassigned.
+* What they recorded or uploaded stays, with their name.
+* The Host is notified, unless they turned that notification off. The activity log records that the member left.
+* The Host cannot leave. They must transfer ownership first (FR-006).
+* Coming back requires a new invitation and approval (FR-001, FR-002a).
+
+---
+
 ## FR-006 — Transfer Ownership
 
 The Host may transfer ownership of the Occasion to another eligible member.
@@ -246,6 +260,8 @@ Illustrative categories:
 * Manage Vendors
 * Publish Announcements
 * View Reports
+
+**Roles in plain words.** Each role is described in one sentence of what it may do, shown wherever a role is chosen or explained: the invite form, a role change, the committee page, and the invitation page. Each sentence must match the role's permissions. A test checks them against each other.
 
 **Seeing the money.** Every member sees pledges and contributions (Product Philosophy Principle 6). The budget and expenses (`finance.view_budget`) are seen by the Host, Treasurer, Chairperson and Secretary. Recording money and editing the budget stay with the Host and Treasurer.
 
