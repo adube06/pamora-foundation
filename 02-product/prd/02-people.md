@@ -1,6 +1,6 @@
 # People Domain PRD
 
-**Version:** 1.3.0
+**Version:** 1.4.0
 
 **Status:** Approved
 
@@ -128,7 +128,22 @@ Acceptance Criteria:
 * Either everyone chosen is invited, or no one is. The organiser is told who could not be invited and why.
 * Tasks, responsibilities and notes are not copied.
 
-Importing a committee from phone contacts or from a spreadsheet is planned to use the same checklist.
+Importing a list the organiser already keeps is FR-001b.
+
+---
+
+## FR-001b — Import and Export a Committee List
+
+An organiser who may invite can import a committee list they already keep: an Excel (.xlsx) or CSV file, or names and numbers pasted as lines. They see every person as Pamora understood them, in the same checklist as FR-001a, before anyone is invited.
+
+Acceptance Criteria:
+
+* Columns are found by their headings in Swahili or English (Jina/Name, Simu/Phone, Nafasi/Role). A list without headings is read as Name, Phone, Role.
+* Role words are understood in either language. A row without a role is Member. A role Pamora does not understand, or Host or Guest, is left for the organiser to choose.
+* These people cannot be chosen, and the reason is shown: anyone with no name, no phone, a number WhatsApp cannot open, the same number twice in the list, or already on this committee or already invited.
+* Each person chosen gets an ordinary invitation, exactly as under FR-001. Either everyone chosen is invited, or no one is.
+* At most 200 people per import.
+* The committee can be downloaded as an Excel list with name, phone, role and status: joined, invited, or waiting for approval. The list imports back as it is. It holds everyone's phone number, so only members who may invite can download it.
 
 ---
 
