@@ -536,3 +536,27 @@ Integration settings managed by super admins.
 ### Changed
 
 * Finance PRD 1.9.0 — Budget Item: a need's line names its source and links to Planning. FR-001: the target follows the items until set; categories in use listed. FR-006: the opening card is cost against money, with items not priced yet and one bar. §7 and §8 use the target.
+
+---
+
+## [2.30.0] — 2026-12-11
+
+### Added
+
+* ADR-052 — Finding Vendors Starts From What the Occasion Needs: the occasion's Marketplace in Swahili and English; the search opens on the first item still needed, with date, guests and area filled in and the item's estimate shown; four visible filters and results that update as they change; every request is for a need, and a broadcast must name its category; quotations show what they cover, with "Lowest" only among like quotes; requests grouped as to decide, waiting and closed; every booking opens and shows paid, still to pay and the next payment due; the tab kept in the address. Amends ADR-030 §1, marked as amended.
+
+### Changed
+
+* Marketplace PRD 1.5.0 — FR-012 search from the needs list; FR-013 requests tied to a need and grouped; FR-014 coverage and like-for-like comparison; FR-015 booking money.
+
+---
+
+## [2.31.0] — 2026-12-11
+
+### Added
+
+* ADR-053 — Choosing a Venue: Spaces, Sessions and the Floor Board: a venue is chosen in at most three questions (space, option, session), each skipped when it has one answer; spaces are cards with a photo, capacity and one price for the host's date, marked free, taken or too small; "let the venue choose" when two or more spaces fit, with the quotation required to name the space; a photo of every space before a multi-space venue is listed; one plain sentence before sending; sessions that say what they suit, setup time that counts as occupied, and overtime per hour with a latest finish; a floor board on the vendor's calendar. Amends ADR-029 §6, ADR-030 §1–2 and ADR-031 §1–2, each marked as amended.
+
+### Changed
+
+* Marketplace PRD 1.6.0 — FR-010 overtime; FR-011 space photos, sessions and the floor board; FR-012 choosing a venue; FR-013 letting the venue choose and the sentence before sending; FR-014 quotations name the space.

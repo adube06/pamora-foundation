@@ -6,6 +6,8 @@
 
 **Domain(s):** Marketplace (with Occasion, People, Finance, Planning, Communication)
 
+**Amended by:** ADR-053 (§1–2: a request may let the venue choose the space; the quotation names it); ADR-052 (§1: a broadcast request names the category it is for)
+
 ---
 
 # Context

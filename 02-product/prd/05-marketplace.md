@@ -1,6 +1,6 @@
 # Marketplace Domain PRD
 
-**Version:** 1.4.0
+**Version:** 1.6.0
 
 **Status:** Approved
 
@@ -294,11 +294,15 @@ Vendors build their own catalog from category templates using the price builder 
 
 Vendors define default terms and per-item overrides: deposit, balance deadline, cancellation schedule, postponement, outside-vendor policy per category (not allowed, approved partners only, allowed with a fee — per event, guest, crate or bottle — or allowed; ADR-036 §3), hours and permit. Vendors keep the bank and mobile-money accounts hosts pay into; hosts see them on an agreed booking.
 
+Terms may give an overtime price per hour and a latest finish; both are saved with the quotation and booking (ADR-053 §6).
+
 ---
 
 ## FR-011 — Manage Resources and Availability
 
 Vendors define locations, resources and slots, block dates, and record external bookings so that availability is complete (ADR-031).
+
+Each space may have a photo — required for every space of a venue with two or more before it is listed — and each session may say which kinds of occasion it suits and from when decorators may enter, which counts as occupied. The vendor's calendar shows a floor board: days down, spaces across, each session free, held, booked or blocked (ADR-053 §4, §6, §7).
 
 ---
 
@@ -306,11 +310,19 @@ Vendors define locations, resources and slots, block dates, and record external 
 
 Hosts search by date, slot, guest count, area, category and budget, see only available and eligible vendors, and build an itemised estimate from a vendor's catalog. Results show the price for the occasion's date (the cheapest hall that fits), hall + food for venues that cater, and offers; they can be sorted by price and filtered by budget and by whether the host may bring their own caterer or decorator. Once a venue is booked, a category it restricts shows only the venue's own items (and its approved partners), and requests to excluded vendors are refused (ADR-036 §4). A vendor's page shows hall prices as a grid with the host's day highlighted and menus side by side (ADR-029 §6).
 
+The search starts from what the occasion still needs: it opens on the first item still needed, and the needs strip switches between items. The date, number of guests (from the invitations) and area (from the venue's location) are filled in; the item's estimate is shown beside the search but not applied as a filter. Four filters stay visible (what, date, guests, area); sorting, budget, bringing my own and a name search are under More filters; results update as filters change. When nothing matches in the area, the page offers to search every area ([ADR-052 §2](../../06-decisions/ADR-052-finding-vendors-starts-from-what-the-occasion-needs.md)). Every screen is in Swahili and English (ADR-039, ADR-052 §1).
+
+A venue is chosen in at most three questions — space, option, session — each skipped when it has one answer; spaces are cards with a photo, capacity and one price for the host's date, marked free, taken or too small (ADR-053 §1–2).
+
 ---
 
 ## FR-013 — Send Booking Requests
 
-Hosts send a Booking Request directly to one vendor or broadcast to up to five eligible vendors. A request to a venue whose rules clash with vendors already arranged must be acknowledged, and the venue sees the clash (ADR-036 §5). Vendors respond with a quotation or decline before the response deadline.
+Hosts send a Booking Request directly to one vendor or broadcast to up to five eligible vendors. A request to a venue whose rules clash with vendors already arranged must be acknowledged, and the venue sees the clash (ADR-036 §5). Vendors respond with a quotation or decline before the response deadline, which is a platform setting.
+
+Every request is for something on the needs list (ADR-052 §3): "Ask for a quote" opens the vendor's page with the item being looked for chosen (a direct request with a selection); "Ask several" broadcasts a brief that must name its category, with the date, guests and area from the search and the budget from the item's estimate. Requests are shown in three groups (to decide, waiting for vendors, closed and folded away), each saying which needs it is for; quotation requests from before itemised quotations are no longer shown to hosts (ADR-052 §5).
+
+When two or more spaces fit, the host may let the venue choose; before sending, the host reads one sentence saying what is asked for, and may ask for overtime hours (ADR-053 §3, §5, §6).
 
 ---
 
@@ -320,11 +332,17 @@ Hosts place time-limited Holds on quotations, submit quotations for committee ap
 
 Before accepting, a quotation shows which of its categories are already booked or included with another vendor; accepting stays allowed ([ADR-050 §5b](../../06-decisions/ADR-050-planning-around-what-the-occasion-needs.md)).
 
+Each quotation shows what it covers, with its price per category; "Lowest" is given only among quotations covering the same categories (ADR-052 §4).
+
+A quotation names the space (and session) for any item linked to two or more spaces (ADR-053 §3).
+
 ---
 
 ## FR-015 — Payments, Changes and Cancellation
 
 Bookings carry a payment schedule; deposit and balance payments are recorded by one side and confirmed by the other. Either side proposes Change Orders. Cancellation and postponement amounts are calculated from the booking's terms snapshot.
+
+Every booking can be opened, including single-price bookings from the earlier flow, and each shows what was paid, what is still to pay and the next payment due: the deposit until it is paid, then the balance and its due date (ADR-052 §6).
 
 ---
 

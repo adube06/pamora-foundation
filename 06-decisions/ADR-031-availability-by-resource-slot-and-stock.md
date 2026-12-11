@@ -6,6 +6,8 @@
 
 **Domain(s):** Marketplace
 
+**Amended by:** ADR-053 (§1–2: space photos; sessions with what they suit and setup time; the floor board)
+
 ---
 
 # Context

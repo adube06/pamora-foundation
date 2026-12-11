@@ -6,6 +6,8 @@
 
 **Domain(s):** Marketplace
 
+**Amended by:** ADR-053 (§6: a venue is chosen as space cards priced for the host's date; the grid stays behind "See all prices")
+
 ---
 
 # Context
