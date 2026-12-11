@@ -8,6 +8,8 @@
 
 **Amends:** Finance PRD §4 (Budget, Budget Category, Budget Item, Expense), §7 (Funding Progress), §8 (Budget Status), §9 (Domain Events), §11 (Permissions); People PRD "Seeing the money"
 
+**Amended by:** ADR-051 (§4: the target follows the items' total until the committee sets its own; §7: the opening card shows cost against money)
+
 **Builds on:** ADR-004 (ledger-first), ADR-030 §9 (booking costs in the budget), ADR-035 (vendor needs), ADR-048 (corrections by reversal, spending without a plan)
 
 ---

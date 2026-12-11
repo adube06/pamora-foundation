@@ -1,6 +1,6 @@
 # Finance Domain PRD
 
-**Version:** 1.8.0
+**Version:** 1.9.0
 
 **Status:** Approved
 
@@ -106,7 +106,7 @@ Estimated Cost:
 
 TZS 800,000
 
-A Budget Item has a category, a name and an estimated cost. It may also carry a quantity and a unit price (the estimated cost is then worked out from them) and a supplier. Budget Items are a plan, not money that moved: those who edit the budget may change or remove them, and every change is recorded in the activity log. Items a booking or an item of what the occasion needs added say so and change only through it: a need's line follows its estimate, then its agreed price, and goes when the need is booked or dropped (ADR-050 §5); an item with expenses against it is not removed or moved to another category (ADR-049 §1, §2).
+A Budget Item has a category, a name and an estimated cost. It may also carry a quantity and a unit price (the estimated cost is then worked out from them) and a supplier. Budget Items are a plan, not money that moved: those who edit the budget may change or remove them, and every change is recorded in the activity log. Items a booking or an item of what the occasion needs added say so and change only through it: a need's line follows its estimate, then its agreed price, and goes when the need is booked or dropped (ADR-050 §5), and says where its figure came from (your estimate, list price or quote, with the vendor) and links to the item in Planning (ADR-051 §1); an item with expenses against it is not removed or moved to another category (ADR-049 §1, §2).
 
 ---
 
@@ -205,7 +205,8 @@ Acceptance Criteria:
 * A budget is also made, with no planned amount, by the first expense (ADR-048 §3), the first estimate of what the occasion needs, or the first booking or outside vendor (ADR-050 §5). Booking and outside-vendor costs skipped earlier for want of a budget are added once.
 * Default categories available.
 * Those who edit the budget can add categories from the budget. Categories are not renamed or removed (ADR-048 §4).
-* The planned amount can be set or changed at any time. The budget shows its items' total beside the planned amount, with the difference, and offers to make the items' total the planned amount (ADR-049 §4).
+* The planned amount can be set or changed at any time. Until the committee sets one, the target follows what the budget items add up to; "Use the items' total" hands it back to them. The budget shows which it is, and its items' total beside the planned amount, with the difference (ADR-049 §4, ADR-051 §2).
+* The budget lists the categories that have items or spending; empty ones are still offered when adding an item or recording an expense (ADR-051 §5).
 * The budget can be downloaded as Excel: each category's items with supplier, quantity, unit price, estimate, paid and still to pay, and the totals.
 
 ---
@@ -354,11 +355,11 @@ Financial summaries are calculated dynamically.
 
 They must never become the primary source of truth.
 
-The Finance page opens on the figures a committee asks first, whether or not there is a budget: pledged, received and still owed, how many people have pledged, and the share of the pledges received. Like pledges and contributions, these are open to every member.
+The Finance page opens on cost against money, for every member (ADR-051 §3): the target (what the occasion is expected to cost), pledged with how many people pledged, received, spent and in hand, with one sentence: payments and confirmed pledges cover the target, short by what is still to raise, or no cost planned yet. Beside the target it names the needed items not priced yet, linking to Planning (ADR-051 §4). One bar measures against the target, or what was pledged with no target: received solid, what confirmed pledges still owe lighter (ADR-051 §6). Amounts show in the budget's currency.
 
 The Payments part shows the total and how much came by each method (cash, mobile money, bank, other, and from an imported list), so the treasurer can check them against the cash held and the accounts. Payments are grouped by day and can be searched by name, phone or reference code, filtered by date and method, and downloaded as Excel. Opening a payment's person shows their details (FR-003e). Each payment shows whether its thank-you message was sent.
 
-The Finance page's opening figures also show, to every member, the total spent and the money in hand (ADR-048 §5), and, once there is a planned amount, the target, the funding progress and what is still to raise (ADR-049 §7).
+Still owed and pending pledges show beside these figures. The target, funding progress and still to raise are shown to every member (ADR-048 §5, ADR-049 §7, ADR-051 §3).
 
 The Expenses part shows the total spent and the money in hand, by how it was paid; the total for each category beside what was planned for it, marking categories over their plan; and the expenses grouped by day. Expenses can be searched by what they were for, who was paid or reference code, filtered by date, category and method, and downloaded as Excel. The Expenses part also shows what is still to pay to suppliers beside the money in hand. The Budget part shows the planned amount (or a way to set it), the items' total and its difference from the plan, the status, what was spent, what is still to pay, and what is still to raise with pending pledges apart; then each category's planned, spent and still to pay, with its items, each with its supplier, quantity and unit price, paid and still to pay. Those who edit the budget add, change and remove items and add categories there, and anyone who may see the budget can download it as Excel.
 
@@ -380,7 +381,7 @@ Funding Progress
 
 A pledge counts only for its unpaid part, because what was paid already counts as received (ADR-049 §6).
 
-Still to Raise = Planned Amount − Received Contributions − What Confirmed Pledges still owe, never below 0.
+Still to Raise = Target − Received Contributions − What Confirmed Pledges still owe, never below 0.
 
 What Pending Pledges still owe is displayed separately and not counted.
 
@@ -388,7 +389,7 @@ What Pending Pledges still owe is displayed separately and not counted.
 
 # 8. Budget Status
 
-Each Budget with a planned amount is one of:
+Each Budget with a target (the planned amount, or what its items add up to until one is set — ADR-051 §2) is one of:
 
 * On Track
 * At Risk
@@ -400,7 +401,7 @@ Each category's expected cost is the larger of what its items plan and what was 
 * **At Risk:** the expected cost is more than the planned amount, or spent is 90% of it or more.
 * **On Track:** otherwise.
 
-"Under Budget" is no longer used: before spending begins it only meant nothing had been spent (ADR-049 §5). With no planned amount there is no status.
+"Under Budget" is no longer used: before spending begins it only meant nothing had been spent (ADR-049 §5). With no target there is no status.
 
 The status should update automatically.
 

@@ -10,7 +10,7 @@
 
 **Builds on:** ADR-004 (ledger-first), ADR-027 (manual recording), ADR-046 (contributors), ADR-047 (payments to the family's own account)
 
-**Amended by:** ADR-049 (§3: the budget status is defined and "Under Budget" dropped; §4: categories can also be added from the budget; §5: every member also sees the target and what is still to raise)
+**Amended by:** ADR-049 (§3: the budget status is defined and "Under Budget" dropped; §4: categories can also be added from the budget; §5: every member also sees the target and what is still to raise); ADR-051 (§3: with no planned amount, the target follows the budget items' total)
 
 ---
 

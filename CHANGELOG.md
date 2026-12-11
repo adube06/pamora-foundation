@@ -524,3 +524,15 @@ Integration settings managed by super admins.
 * Finance PRD 1.8.0 — Budget Item: a need's line follows its estimate and agreed price; FR-001: a budget is also made by the first estimate, booking or outside vendor.
 * Insights PRD 1.2.0 — FR-007: Next up also lists the items still needed.
 * Marketplace PRD 1.4.0 — FR-014: a quotation warns which of its categories are already booked with another vendor.
+
+---
+
+## [2.29.0] — 2026-12-11
+
+### Added
+
+* ADR-051 — Finance Shows What the Occasion Will Cost Against the Money: lines from the needs list say where their figure came from and link to Planning; the target follows the budget items' total until the committee sets its own; the Finance page opens with cost against money for every member, with one sentence on whether the money covers it; needed items not priced yet are named; the budget lists the categories in use; one progress bar; amounts in the budget's currency. Amends ADR-048 §3 and ADR-049 §4, §7; both marked as amended.
+
+### Changed
+
+* Finance PRD 1.9.0 — Budget Item: a need's line names its source and links to Planning. FR-001: the target follows the items until set; categories in use listed. FR-006: the opening card is cost against money, with items not priced yet and one bar. §7 and §8 use the target.
