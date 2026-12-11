@@ -560,3 +560,15 @@ Integration settings managed by super admins.
 ### Changed
 
 * Marketplace PRD 1.6.0 — FR-010 overtime; FR-011 space photos, sessions and the floor board; FR-012 choosing a venue; FR-013 letting the venue choose and the sentence before sending; FR-014 quotations name the space.
+
+---
+
+## [2.32.0] — 2026-12-11
+
+### Added
+
+* ADR-054 — Choosing a Menu: Dishes, Plates and the Kitchen Sheet: menus show their dishes (first six, then the rest), free dishes, the price per guest and the total for the guests, and offers in plain words from their condition; food is chosen in at most two questions (menu, plates), with a hall that requires its own catering asking for a menu next; the sentence before sending names each menu; a menu needs a dish before hosts see it; vendors paste a menu one dish per line ("ofa", "free", "bure" mark free dishes); quotation and booking lines keep the dishes agreed; a printable kitchen sheet for bookings with menus. Amends ADR-029 §3, §6 and ADR-030 §2, each marked as amended.
+
+### Changed
+
+* Marketplace PRD 1.7.0 — FR-009 dishes required and pasted menus; FR-012 menu cards and two questions; FR-013 the sentence names the food; FR-014 lines keep the dishes; FR-015 the kitchen sheet.

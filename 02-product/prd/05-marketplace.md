@@ -1,6 +1,6 @@
 # Marketplace Domain PRD
 
-**Version:** 1.6.0
+**Version:** 1.7.0
 
 **Status:** Approved
 
@@ -288,6 +288,8 @@ Reviews become immutable after publication unless moderated.
 
 Vendors build their own catalog from category templates using the price builder (ADR-029), preview the price a host would see for a given date, slot and guest count, and publish when ready. Prices that vary by hall and day are entered as a grid; dishes may be marked free; an item may require one of the vendor's other items (ADR-029 §6). Everything a package or menu includes carries a vendor category, so hosts see it grouped and a booking settles every category it includes (ADR-036 §1–2).
 
+A menu needs at least one dish before hosts see it, and vendors may paste a menu one dish per line, with "ofa", "free" or "bure" marking free dishes (ADR-054 §4–5).
+
 ---
 
 ## FR-010 — Manage Terms
@@ -314,6 +316,8 @@ The search starts from what the occasion still needs: it opens on the first item
 
 A venue is chosen in at most three questions — space, option, session — each skipped when it has one answer; spaces are cards with a photo, capacity and one price for the host's date, marked free, taken or too small (ADR-053 §1–2).
 
+Menus show their dishes (free ones marked), the price per guest and the total for the guests, and offers in plain words from their condition; food is chosen in at most two questions — menu and plates — and a hall that comes with its own catering asks for a menu next (ADR-054 §1–2).
+
 ---
 
 ## FR-013 — Send Booking Requests
@@ -322,7 +326,7 @@ Hosts send a Booking Request directly to one vendor or broadcast to up to five e
 
 Every request is for something on the needs list (ADR-052 §3): "Ask for a quote" opens the vendor's page with the item being looked for chosen (a direct request with a selection); "Ask several" broadcasts a brief that must name its category, with the date, guests and area from the search and the budget from the item's estimate. Requests are shown in three groups (to decide, waiting for vendors, closed and folded away), each saying which needs it is for; quotation requests from before itemised quotations are no longer shown to hosts (ADR-052 §5).
 
-When two or more spaces fit, the host may let the venue choose; before sending, the host reads one sentence saying what is asked for, and may ask for overtime hours (ADR-053 §3, §5, §6).
+When two or more spaces fit, the host may let the venue choose; before sending, the host reads one sentence saying what is asked for, and may ask for overtime hours (ADR-053 §3, §5, §6). The sentence names each menu with its dishes and plates (ADR-054 §3).
 
 ---
 
@@ -336,6 +340,8 @@ Each quotation shows what it covers, with its price per category; "Lowest" is gi
 
 A quotation names the space (and session) for any item linked to two or more spaces (ADR-053 §3).
 
+Quotation and booking lines keep the dishes agreed, shown as "What's on the plate"; later edits to the menu change neither (ADR-054 §6).
+
 ---
 
 ## FR-015 — Payments, Changes and Cancellation
@@ -343,6 +349,8 @@ A quotation names the space (and session) for any item linked to two or more spa
 Bookings carry a payment schedule; deposit and balance payments are recorded by one side and confirmed by the other. Either side proposes Change Orders. Cancellation and postponement amounts are calculated from the booking's terms snapshot.
 
 Every booking can be opened, including single-price bookings from the earlier flow, and each shows what was paid, what is still to pay and the next payment due: the deposit until it is paid, then the balance and its due date (ADR-052 §6).
+
+A booking with menus gives the vendor a printable kitchen sheet: date, occasion, venue and session, each menu with plates and dishes, free extras and the host's message (ADR-054 §7).
 
 ---
 
