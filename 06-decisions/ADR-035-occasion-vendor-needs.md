@@ -4,6 +4,8 @@
 
 **Date:** 2026-10-26
 
+**Amended by:** ADR-050 (needs can be own items and carry an estimate, person and settle-by date; the committee chooses them from suggestions; no "Arrange …" or payment tasks; estimates are planned cost in Finance, with a budget made if missing)
+
 **Domain(s):** Planning (owner); Marketplace, Finance and Insights react through events
 
 ---

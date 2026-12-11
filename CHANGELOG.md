@@ -509,3 +509,18 @@ Integration settings managed by super admins.
 * Design System 1.1.0 — radius values; elevation levels (Card and Raised, none in dark); occasion cover colors per type, with the funeral cover never festive; chart colors for money in and out, validated in both themes; the web line icon set; the occasion workspace sidebar on desktop.
 * Screen Specifications 0.2.0 — My Occasions and Occasion Overview.
 * Components 0.2.0 — the component catalog: workspace shell, occasion cover, countdown, stat tile, progress ring, money chart, icon, side panel.
+
+---
+
+## [2.28.0] — 2026-12-10
+
+### Added
+
+* ADR-050 — Planning Around What the Occasion Needs: the list of what the occasion needs is the heart of Planning; items from a vendor or the committee's own, chosen from per-type suggestions; each with an estimate, person and settle-by date; the item is the to-do, with no "Arrange …" or payment tasks; estimates and agreed prices are planned cost in Finance, with a budget made if missing and skipped costs added once; milestones become progress steps worked out from data; the timeline becomes the Ratiba with place and person; new events VendorNeedsChosen and VendorNeedCostChanged; vendor list prices and quotes fill an item's estimate unless the committee set its own (§5a); items with one vendor show together, quotations warn before booking a category twice, and requests no longer needed can be withdrawn (§5b). Amends ADR-035, ADR-003 and Marketplace PRD FR-014.
+
+### Changed
+
+* Planning PRD 1.3.0 — §4 Milestone, Vendor Need and Timeline Event; FR-005 Progress Steps; FR-006 Ratiba; FR-008 What We Need; §9 Templates (suggestions in use); §10 events.
+* Finance PRD 1.8.0 — Budget Item: a need's line follows its estimate and agreed price; FR-001: a budget is also made by the first estimate, booking or outside vendor.
+* Insights PRD 1.2.0 — FR-007: Next up also lists the items still needed.
+* Marketplace PRD 1.4.0 — FR-014: a quotation warns which of its categories are already booked with another vendor.

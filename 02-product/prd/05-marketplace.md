@@ -1,6 +1,6 @@
 # Marketplace Domain PRD
 
-**Version:** 1.3.0
+**Version:** 1.4.0
 
 **Status:** Approved
 
@@ -317,6 +317,8 @@ Hosts send a Booking Request directly to one vendor or broadcast to up to five e
 ## FR-014 — Hold, Approve and Accept
 
 Hosts place time-limited Holds on quotations, submit quotations for committee approval, and members with `marketplace.confirm_booking` accept them, accepting the vendor's terms.
+
+Before accepting, a quotation shows which of its categories are already booked or included with another vendor; accepting stays allowed ([ADR-050 §5b](../../06-decisions/ADR-050-planning-around-what-the-occasion-needs.md)).
 
 ---
 

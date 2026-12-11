@@ -1,6 +1,6 @@
 # Planning Domain PRD
 
-**Version:** 1.2.0
+**Version:** 1.3.0
 
 **Status:** Approved
 
@@ -100,13 +100,19 @@ Examples:
 * Vendors Confirmed
 * Ceremony Ready
 
-Milestones summarize progress rather than replacing Tasks.
+Milestones summarize progress rather than replacing Tasks. They are the occasion type's **progress steps**, worked out from data (committee formed, venue chosen, everything chosen, target reached, cards sent, the day), not kept by hand. Milestones made by hand before ADR-050 stay visible, read-only.
+
+---
+
+## Vendor Need (What we need, *Mahitaji*)
+
+Something the occasion must get: **from a vendor** (with a vendor category, and optionally its own name, such as "Tent" in Rentals) or an **own item** (a name only, such as "Burial permit"). It carries an estimate (an amount, or quantity × unit price), the person responsible, a settle-by date and notes. Its status is Needed, Asking, Quote received, Chosen (booked, included in a package, or arranged outside Pamora) or Not needed; once chosen it shows what has been paid against it. See [ADR-035](../../06-decisions/ADR-035-occasion-vendor-needs.md) and [ADR-050](../../06-decisions/ADR-050-planning-around-what-the-occasion-needs.md).
 
 ---
 
 ## Timeline Event
 
-Represents a dated activity.
+Represents a dated activity, with an optional place and person responsible. The timeline is shown as the **Ratiba**: key dates worked out from what is still needed, the programme of the day, and other dates (ADR-050 §7).
 
 Examples:
 
@@ -187,17 +193,28 @@ Users may organize related Tasks into Checklists.
 
 ---
 
-## FR-005 — Create Milestone
+## FR-005 — Progress Steps
 
-Milestones summarize important planning achievements.
+Planning shows the occasion type's progress steps, each worked out from data (ADR-050 §6).
 
-Milestones may depend on completion of multiple Tasks.
+Acceptance Criteria:
+
+* Wedding and birthday: committee formed, venue chosen, everything chosen, target reached, cards sent, the day. Funeral: committee formed, tent and chairs chosen, food chosen, transport chosen, money in for the costs, the day.
+* A step about an item the committee did not list is left out.
+* Steps update by themselves; nobody ticks them.
+* Milestones made by hand before ADR-050 stay visible, read-only.
 
 ---
 
-## FR-006 — Timeline Management
+## FR-006 — Ratiba
 
-Planning activities may be scheduled on the Occasion timeline.
+Planning activities may be scheduled on the Occasion timeline, each with a date and time, and optionally a place and a person responsible.
+
+Acceptance Criteria:
+
+* Key dates are worked out: the settle-by dates of items still needed, and the day.
+* The programme of the day lists events on the occasion's date by time.
+* Events on other days are listed under other dates, soonest first.
 
 ---
 
@@ -209,9 +226,23 @@ All reopen actions must be logged.
 
 ---
 
-## FR-008 — Vendor Needs
+## FR-008 — What We Need
 
-Each Occasion lists what it needs from vendors, starting from its type's defaults ([ADR-035](../../06-decisions/ADR-035-occasion-vendor-needs.md)). Each need has an "Arrange …" task that shows the best Pamora vendors and is completed automatically when the need is booked or arranged outside Pamora, and reopened when its booking is cancelled. A need covered by what a booked package includes is *included* and settled the same way; while the venue is open it is listed first ([ADR-036](../../06-decisions/ADR-036-venue-packages-and-house-categories.md)). Members may add needs, mark them not needed, or record a vendor arranged outside Pamora with its price and deposit. The Occasion overview shows how many needs are settled; overdue needs lower readiness.
+Each Occasion keeps the list of what it needs at the top of Planning ([ADR-035](../../06-decisions/ADR-035-occasion-vendor-needs.md), [ADR-050](../../06-decisions/ADR-050-planning-around-what-the-occasion-needs.md)).
+
+Acceptance Criteria:
+
+* The first time Planning is opened, the committee chooses from its type's suggestions (the usual ones ticked) and may add its own; nothing is created until it confirms. Items can be added later.
+* An item is from a vendor (a category, optionally its own name) or an own item (a name only); several items may share a category.
+* An item carries an estimate (an amount, or quantity × unit price), a person responsible, a settle-by date and notes, all changeable by those who create tasks.
+* A vendor item still needed shows the best Pamora vendors and leads to the search for its category. A booking settles the open items in its category, and a cancelled booking puts them back. A need covered by what a booked package includes is *included*; while the venue is open it is listed first ([ADR-036](../../06-decisions/ADR-036-venue-packages-and-house-categories.md)).
+* Those who record expenses may record a vendor arranged outside Pamora, or an own item got, with its price, deposit and, for vendors, name and phone; and undo it if it falls through.
+* Once chosen, an item shows what has been paid against it, and reads as Paid when that covers its price.
+* Items have no tasks of their own: no "Arrange …" task, no deposit or balance task.
+* An item's estimate fills itself from the vendors asked: the list price of a direct request's selection, then quotations (the highest when several), until the committee types its own; the vendor price then shows beside it with *Use vendor price*, and each item says where its figure comes from ([ADR-050 §5a](../../06-decisions/ADR-050-planning-around-what-the-occasion-needs.md)).
+* Items priced or booked with one vendor show together under that vendor with their total; once an item is chosen, open requests that asked only for chosen things can be withdrawn from it (ADR-050 §5b).
+* An item's estimate, then its agreed price, is planned cost in Finance; a budget is made if there is none (Finance PRD FR-001).
+* The Overview shows how many items are chosen and lists items still needed in Next up; items past their settle-by date lower readiness.
 
 ---
 
@@ -252,9 +283,9 @@ A blocked Task should clearly indicate which dependency is preventing progress.
 
 ---
 
-# 9. Templates (Future)
+# 9. Templates
 
-Planning Templates allow reusable planning structures.
+Planning Templates allow reusable planning structures. The first in use are the **suggestions of what an occasion needs**, per type: each names its kind, category, name, settle-by days and whether it is ticked by default (ADR-050 §2). Suggestions for tasks and checklists remain future work.
 
 Examples:
 
@@ -277,6 +308,9 @@ The Planning Domain emits events such as:
 * TaskReopened
 * ChecklistCreated
 * MilestoneCompleted
+* VendorNeedsChosen — the committee confirmed its list from the suggestions (ADR-050)
+* VendorNeedCostChanged — an item's estimate, status or agreed price changed; Finance keeps its planned line in step (ADR-050 §5)
+* VendorNeedArrangedOutside, VendorNeedReopened (ADR-035)
 
 Other domains may subscribe to these events where appropriate.
 

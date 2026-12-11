@@ -1,6 +1,6 @@
 # Insights Domain PRD
 
-**Version:** 1.1.0
+**Version:** 1.2.0
 
 **Status:** Approved
 
@@ -189,7 +189,7 @@ The Overview is the occasion's dashboard: one screen that brings FR-001 to FR-00
 Acceptance Criteria:
 
 * It shows the date and a countdown, key figures for readiness, money, tasks, committee and vendors, money in and out per week, the recommendations, and the next five open tasks (overdue first, then by due date).
-* Next up lists open and in-progress tasks only, each with its due date and who it is assigned to; every member sees it, as every member sees the Planning section.
+* Next up lists open and in-progress tasks and the items still needed (ADR-050), each with its due or settle-by date and who is responsible; every member sees it, as every member sees the Planning section.
 * It offers one primary action, chosen by the stage and what the person may do: Invite committee in Draft; Record payment in Planning or Active before the day; Mark as completed once the day has passed; Add task when the person may not do the first choice.
 * Editing the occasion's details opens over the Overview instead of filling it; Mark as completed, Archive and Cancel sit in a menu.
 * Each figure links to the section it summarises.

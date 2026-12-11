@@ -4,6 +4,8 @@
 
 **Date:** 2026-07-13
 
+**Amended by:** ADR-050 (milestones are the occasion type's progress steps, worked out from data rather than kept by hand; the timeline is the Ratiba, with key dates and the programme of the day)
+
 **Domain(s):** Planning
 
 ---

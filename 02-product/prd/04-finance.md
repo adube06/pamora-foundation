@@ -1,6 +1,6 @@
 # Finance Domain PRD
 
-**Version:** 1.7.0
+**Version:** 1.8.0
 
 **Status:** Approved
 
@@ -106,7 +106,7 @@ Estimated Cost:
 
 TZS 800,000
 
-A Budget Item has a category, a name and an estimated cost. It may also carry a quantity and a unit price (the estimated cost is then worked out from them) and a supplier. Budget Items are a plan, not money that moved: those who edit the budget may change or remove them, and every change is recorded in the activity log. Items a booking or an outside arrangement added say so and change only through it; an item with expenses against it is not removed or moved to another category (ADR-049 §1, §2).
+A Budget Item has a category, a name and an estimated cost. It may also carry a quantity and a unit price (the estimated cost is then worked out from them) and a supplier. Budget Items are a plan, not money that moved: those who edit the budget may change or remove them, and every change is recorded in the activity log. Items a booking or an item of what the occasion needs added say so and change only through it: a need's line follows its estimate, then its agreed price, and goes when the need is booked or dropped (ADR-050 §5); an item with expenses against it is not removed or moved to another category (ADR-049 §1, §2).
 
 ---
 
@@ -202,6 +202,7 @@ The Host may create a Budget during Occasion setup.
 Acceptance Criteria:
 
 * Budget created, with or without a planned amount; its name is optional.
+* A budget is also made, with no planned amount, by the first expense (ADR-048 §3), the first estimate of what the occasion needs, or the first booking or outside vendor (ADR-050 §5). Booking and outside-vendor costs skipped earlier for want of a budget are added once.
 * Default categories available.
 * Those who edit the budget can add categories from the budget. Categories are not renamed or removed (ADR-048 §4).
 * The planned amount can be set or changed at any time. The budget shows its items' total beside the planned amount, with the difference, and offers to make the items' total the planned amount (ADR-049 §4).
