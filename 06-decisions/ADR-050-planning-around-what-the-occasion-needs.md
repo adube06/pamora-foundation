@@ -6,6 +6,8 @@
 
 **Domain(s):** Planning (owner); Finance (planned cost), Marketplace (bookings settle items), Insights (readiness, Overview)
 
+**Amended by:** ADR-057 (§7: the programme can start ready-made, items are edited and removed, names to announce sit beside it, and it can be shared)
+
 **Amends:** Marketplace PRD FR-014 (a warning before booking an item twice); ADR-035 (vendor needs: own items, estimates, no "Arrange" or payment tasks, chosen rather than started by default); ADR-003 (milestones are worked out, not kept by hand); Planning PRD §4 (Milestone, Timeline Event, Vendor Need), §6 (FR-005, FR-006, FR-008), §9 (Templates), §10 (Domain Events); Finance PRD §4 (Budget Item origins), FR-001
 
 **Builds on:** ADR-030 §9 (booking costs in the budget), ADR-036 (venue packages), ADR-048 §3 (a budget made without a plan), ADR-049 (a budget plan the committee keeps up to date)

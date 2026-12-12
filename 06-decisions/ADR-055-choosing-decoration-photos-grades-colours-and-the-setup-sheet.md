@@ -6,7 +6,7 @@
 
 **Domain(s):** Marketplace
 
-**Amended by:** ADR-056 (§7: the event sheet gains an MC section)
+**Amended by:** ADR-057 (§7: the event sheet carries the programme and, for those who run the day, the names to announce); ADR-056 (§7: the event sheet gains an MC section)
 
 **Amends:** ADR-029 §6 (decoration items carry photos of real setups and need one before hosts see them); ADR-030 §2 (quotation and booking lines keep the host's colours); ADR-036 §2 (packages of the same category are compared side by side — now built); ADR-054 §6, §7 (kept items are labelled by what they are; the kitchen sheet becomes the event sheet); Marketplace PRD FR-009, FR-012, FR-013, FR-014, FR-015
 

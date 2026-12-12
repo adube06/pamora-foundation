@@ -612,3 +612,16 @@ Integration settings managed by super admins.
 ### Changed
 
 * Marketplace PRD 1.9.0 — FR-009 clips, options that cover a category, the MC template and one event at a time; FR-012 choosing an MC and what is already arranged; FR-014 lines keep covered categories; FR-015 the MC section of the event sheet.
+
+---
+
+## [2.35.0] — 2026-12-12
+
+### Added
+
+* ADR-057 — The Ratiba: a Ready-made Programme, Names to Announce and the Vendors' Sheet: an empty programme may start from a ready-made one for the occasion's type; items are edited and removed; names to announce (role, name, how to say it, note) sit beside the programme; every booked vendor's event sheet carries the programme, and the MC, DJ, photographer and band also get the names; the programme and names are shared on WhatsApp and printed as one message. Amends ADR-050 §7, ADR-055 §7 and ADR-056 §7, each marked as amended.
+
+### Changed
+
+* Planning PRD 1.4.0 — FR-006 ready-made programme, editing items, names to announce, sharing.
+* Marketplace PRD 1.9.1 — FR-015 the event sheet carries the programme and, for those who run the day, the names.

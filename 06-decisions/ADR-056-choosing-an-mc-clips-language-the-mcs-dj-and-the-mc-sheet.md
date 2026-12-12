@@ -6,6 +6,8 @@
 
 **Domain(s):** Marketplace, Planning
 
+**Amended by:** ADR-057 (§7: the MC's sheet carries the programme and the names to announce)
+
 **Amends:** ADR-029 §2, §6 (items carry links to clips; an MC package needs a photo or a clip before hosts see it; choice options may cover a category; the MC template); ADR-030 §2 (quotation and booking lines keep the categories their chosen options cover); ADR-031 §1 (an MC package always books the MC's own time); ADR-036 §2 (a chosen option settles a category as a package inclusion does); ADR-055 §7 (the event sheet gains an MC section); Marketplace PRD FR-009, FR-012, FR-013, FR-014, FR-015
 
 **Builds on:** ADR-029 (catalog, packages, choice groups), ADR-031 (availability by resource and slot), ADR-036 (venue packages and house categories), ADR-055 (photos, comparison and the event sheet)

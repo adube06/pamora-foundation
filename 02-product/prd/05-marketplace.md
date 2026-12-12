@@ -1,6 +1,6 @@
 # Marketplace Domain PRD
 
-**Version:** 1.9.0
+**Version:** 1.9.1
 
 **Status:** Approved
 
@@ -358,7 +358,7 @@ Bookings carry a payment schedule; deposit and balance payments are recorded by 
 
 Every booking can be opened, including single-price bookings from the earlier flow, and each shows what was paid, what is still to pay and the next payment due: the deposit until it is paid, then the balance and its due date (ADR-052 §6).
 
-A booking with menus or decoration gives the vendor a printable event sheet: date, occasion, guests, venue and session, from when setup may start, each menu with plates and dishes, each decoration item with its colours and what it includes, free extras and the host's message (ADR-054 §7, ADR-055 §7). A booking with an MC item gives the MC the same sheet with an MC section: the package, the choices made, whether a DJ comes with the MC and the overtime price per hour (ADR-056 §7).
+A booking with menus or decoration gives the vendor a printable event sheet: date, occasion, guests, venue and session, from when setup may start, each menu with plates and dishes, each decoration item with its colours and what it includes, free extras and the host's message (ADR-054 §7, ADR-055 §7). A booking with an MC item gives the MC the same sheet with an MC section: the package, the choices made, whether a DJ comes with the MC and the overtime price per hour (ADR-056 §7). Every booked vendor's sheet shows the occasion's programme of the day, always current, with when it last changed; the names to announce go only to the MC, DJ & Sound, Photography & Video and Live Band, whose bookings always have a sheet (ADR-057 §4).
 
 ---
 

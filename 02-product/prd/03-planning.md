@@ -1,6 +1,6 @@
 # Planning Domain PRD
 
-**Version:** 1.3.0
+**Version:** 1.4.0
 
 **Status:** Approved
 
@@ -215,6 +215,10 @@ Acceptance Criteria:
 * Key dates are worked out: the settle-by dates of items still needed, and the day.
 * The programme of the day lists events on the occasion's date by time.
 * Events on other days are listed under other dates, soonest first.
+* An empty programme may start from a ready-made one for the occasion's type (wedding, funeral, birthday), at usual times; every item stays editable ([ADR-057 §1](../../06-decisions/ADR-057-the-ratiba-a-ready-made-programme-names-to-announce-and-the-vendors-sheet.md)).
+* Members who manage the Ratiba change and remove items (ADR-057 §2).
+* Names to announce sit beside the programme: role, name, how to say it and a note, in the committee's order; the same members edit them and the whole committee sees them (ADR-057 §3).
+* The programme and the names are shared on WhatsApp and printed as one plain message (ADR-057 §5).
 
 ---
 
