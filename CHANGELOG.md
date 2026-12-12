@@ -584,3 +584,19 @@ Integration settings managed by super admins.
 ### Changed
 
 * Marketplace PRD 1.8.0 — FR-009 item photos; FR-012 decoration photos, comparison and two questions; FR-013 the sentence names the colours; FR-014 lines keep the colours; FR-015 the event sheet.
+
+---
+
+## [2.33.1] — 2026-12-12
+
+### Changed
+
+* Marketplace PRD 1.8.1 — FR-009: the vendor's price list names the items hidden from hosts (a menu without a dish, decoration without a photo) and what each needs.
+
+---
+
+## [2.33.2] — 2026-12-12
+
+### Changed
+
+* Marketplace PRD 1.8.2 — FR-012: menus and packages are compared on request (tick Compare on two or three of one kind, or Compare all), opening over the page, instead of tables always shown.

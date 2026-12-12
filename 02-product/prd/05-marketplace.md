@@ -1,6 +1,6 @@
 # Marketplace Domain PRD
 
-**Version:** 1.8.0
+**Version:** 1.8.2
 
 **Status:** Approved
 
@@ -290,7 +290,7 @@ Vendors build their own catalog from category templates using the price builder 
 
 A menu needs at least one dish before hosts see it, and vendors may paste a menu one dish per line, with "ofa", "free" or "bure" marking free dishes (ADR-054 §4–5).
 
-Items may carry up to six photos; a decoration item needs at least one before hosts see it, and the setup checklist names those without (ADR-055 §1–2).
+Items may carry up to six photos; a decoration item needs at least one before hosts see it, and the setup checklist names those without (ADR-055 §1–2). The vendor's price list says which items are hidden from hosts and what each needs ("Add at least one dish", "Add a photo").
 
 ---
 
@@ -320,7 +320,7 @@ A venue is chosen in at most three questions — space, option, session — each
 
 Menus show their dishes (free ones marked), the price per guest and the total for the guests, and offers in plain words from their condition; food is chosen in at most two questions — menu and plates — and a hall that comes with its own catering asks for a menu next (ADR-054 §1–2).
 
-Decoration is shown as photos of real setups, and two or more packages of the same category are compared side by side; decoration is chosen in at most two questions — grade and colours (up to three) (ADR-055 §1, §3–4).
+Decoration is shown as photos of real setups, and two or more packages of the same category are compared side by side; decoration is chosen in at most two questions — grade and colours (up to three) (ADR-055 §1, §3–4). Comparing is on request, to keep the page short: the host ticks Compare on two or three menus or packages of one kind, or taps Compare all, and the comparison opens over the page.
 
 ---
 
