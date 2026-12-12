@@ -6,6 +6,8 @@
 
 **Domain(s):** Marketplace
 
+**Amended by:** ADR-055 (§6: kept items are labelled "What's included" outside menus; §7: the kitchen sheet becomes the event sheet, with decoration and setup time)
+
 **Amends:** ADR-029 §3, §6 (menus show their dishes and offers in plain words; a menu needs a dish before hosts see it); ADR-030 §2 (quotation and booking lines keep the dishes agreed); Marketplace PRD FR-009, FR-012, FR-013, FR-014, FR-015
 
 **Builds on:** ADR-029 (catalog, inclusions, offers, menus side by side), ADR-030 (requests, quotations, holds and bookings), ADR-036 (venue packages and house categories), ADR-053 (choosing a venue)

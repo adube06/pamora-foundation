@@ -572,3 +572,15 @@ Integration settings managed by super admins.
 ### Changed
 
 * Marketplace PRD 1.7.0 — FR-009 dishes required and pasted menus; FR-012 menu cards and two questions; FR-013 the sentence names the food; FR-014 lines keep the dishes; FR-015 the kitchen sheet.
+
+---
+
+## [2.33.0] — 2026-12-12
+
+### Added
+
+* ADR-055 — Choosing Decoration: Photos, Grades, Colours and the Setup Sheet: items carry up to six photos and a decoration item needs one before hosts see it (the setup checklist names those without); packages of the same category are compared side by side (ADR-036 §2, now built); decoration is chosen in at most two questions — grade and up to three colours — named in the sentence before sending; quotation and booking lines keep the colours; kept items read "What's included" outside menus; the kitchen sheet becomes the event sheet, with decoration, colours and from when setup may start. Amends ADR-029 §6, ADR-030 §2, ADR-036 §2 and ADR-054 §6–7, each marked as amended.
+
+### Changed
+
+* Marketplace PRD 1.8.0 — FR-009 item photos; FR-012 decoration photos, comparison and two questions; FR-013 the sentence names the colours; FR-014 lines keep the colours; FR-015 the event sheet.
