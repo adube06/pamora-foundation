@@ -6,7 +6,7 @@
 
 **Domain(s):** Marketplace (catalog, terms, search); Planning (vendor needs) reacts through events; Finance reads
 
-**Amended by:** ADR-055 (§2: packages of the same category are compared side by side — built as ADR-055 §3)
+**Amended by:** ADR-056 (§2: a chosen option that covers a category settles it as included); ADR-055 (§2: packages of the same category are compared side by side — built as ADR-055 §3)
 
 **Amends:** ADR-029 §2 and §4, ADR-030 §8, ADR-035 §1 and §6
 

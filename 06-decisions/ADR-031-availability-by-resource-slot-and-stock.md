@@ -6,7 +6,7 @@
 
 **Domain(s):** Marketplace
 
-**Amended by:** ADR-053 (§1–2: space photos; sessions with what they suit and setup time; the floor board)
+**Amended by:** ADR-056 (§1: an MC package always books the MC's own Talent resource, created when missing); ADR-053 (§1–2: space photos; sessions with what they suit and setup time; the floor board)
 
 ---
 

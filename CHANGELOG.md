@@ -600,3 +600,15 @@ Integration settings managed by super admins.
 ### Changed
 
 * Marketplace PRD 1.8.2 — FR-012: menus and packages are compared on request (tick Compare on two or three of one kind, or Compare all), opening over the page, instead of tables always shown.
+
+---
+
+## [2.34.0] — 2026-12-12
+
+### Added
+
+* ADR-056 — Choosing an MC: Clips, Language, the MC's DJ and the MC Sheet: items carry up to three links to clips (YouTube, Instagram, TikTok, Facebook) and an MC package needs a photo or a clip before hosts see it; a choice option may cover a category, kept on quotation and booking lines and settled as included on acceptance; the MC template starts with an MC package (Language and DJ choices), an MC + DJ package and Overtime, and templates carry inclusions and choice groups on the web and in the app; an MC package always books the MC's own Talent resource, so an MC is booked one event at a time; the host is told when an item would cover a category already arranged; the event sheet gains an MC section. Amends ADR-029 §2 and §6, ADR-030 §2, ADR-031 §1, ADR-036 §2 and ADR-055 §7, each marked as amended.
+
+### Changed
+
+* Marketplace PRD 1.9.0 — FR-009 clips, options that cover a category, the MC template and one event at a time; FR-012 choosing an MC and what is already arranged; FR-014 lines keep covered categories; FR-015 the MC section of the event sheet.

@@ -1,6 +1,6 @@
 # Marketplace Domain PRD
 
-**Version:** 1.8.2
+**Version:** 1.9.0
 
 **Status:** Approved
 
@@ -292,6 +292,8 @@ A menu needs at least one dish before hosts see it, and vendors may paste a menu
 
 Items may carry up to six photos; a decoration item needs at least one before hosts see it, and the setup checklist names those without (ADR-055 §1–2). The vendor's price list says which items are hidden from hosts and what each needs ("Add at least one dish", "Add a photo").
 
+Items may carry up to three links to clips on YouTube, Instagram, TikTok or Facebook; an MC package (per event) needs a photo or a clip before hosts see it. A choice option may name a category it covers ("Bring my DJ" covers DJ & Sound). Category templates may carry inclusions and choice groups and are offered on the web and in the app; the MC template starts with an MC package (Language and DJ choices), an MC + DJ package and Overtime. An MC package always books the MC's own Talent resource, created when missing, so an MC is booked one event at a time (ADR-056 §1–5).
+
 ---
 
 ## FR-010 — Manage Terms
@@ -322,6 +324,8 @@ Menus show their dishes (free ones marked), the price per guest and the total fo
 
 Decoration is shown as photos of real setups, and two or more packages of the same category are compared side by side; decoration is chosen in at most two questions — grade and colours (up to three) (ADR-055 §1, §3–4). Comparing is on request, to keep the page short: the host ticks Compare on two or three menus or packages of one kind, or taps Compare all, and the comparison opens over the page.
 
+An MC is chosen by clips and in at most two answers — language and whether the MC brings a DJ. An item or option that would cover a category the occasion already has booked, included or arranged outside says so ("You already have DJ & Sound: DJ Mike"); it never blocks (ADR-056 §1, §4, §6).
+
 ---
 
 ## FR-013 — Send Booking Requests
@@ -344,7 +348,7 @@ Each quotation shows what it covers, with its price per category; "Lowest" is gi
 
 A quotation names the space (and session) for any item linked to two or more spaces (ADR-053 §3).
 
-Quotation and booking lines keep the dishes agreed, shown as "What's on the plate"; later edits to the menu change neither (ADR-054 §6). Outside menus the kept items read "What's included", and lines keep the host's colours (ADR-055 §5–6).
+Quotation and booking lines keep the dishes agreed, shown as "What's on the plate"; later edits to the menu change neither (ADR-054 §6). Outside menus the kept items read "What's included", and lines keep the host's colours (ADR-055 §5–6). Lines keep the categories their chosen options cover, and on acceptance these settle the occasion's needs as included (ADR-056 §3).
 
 ---
 
@@ -354,7 +358,7 @@ Bookings carry a payment schedule; deposit and balance payments are recorded by 
 
 Every booking can be opened, including single-price bookings from the earlier flow, and each shows what was paid, what is still to pay and the next payment due: the deposit until it is paid, then the balance and its due date (ADR-052 §6).
 
-A booking with menus or decoration gives the vendor a printable event sheet: date, occasion, guests, venue and session, from when setup may start, each menu with plates and dishes, each decoration item with its colours and what it includes, free extras and the host's message (ADR-054 §7, ADR-055 §7).
+A booking with menus or decoration gives the vendor a printable event sheet: date, occasion, guests, venue and session, from when setup may start, each menu with plates and dishes, each decoration item with its colours and what it includes, free extras and the host's message (ADR-054 §7, ADR-055 §7). A booking with an MC item gives the MC the same sheet with an MC section: the package, the choices made, whether a DJ comes with the MC and the overtime price per hour (ADR-056 §7).
 
 ---
 

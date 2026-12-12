@@ -6,7 +6,7 @@
 
 **Domain(s):** Marketplace
 
-**Amended by:** ADR-055 (§6: decoration items carry photos and need one before hosts see them); ADR-054 (§1, §4–5: menus show their dishes and offers in plain words; a menu needs a dish before hosts see it; menus can be pasted); ADR-053 (§6: a venue is chosen as space cards priced for the host's date; the grid stays behind "See all prices")
+**Amended by:** ADR-056 (§2, §6: items carry links to clips; an MC package needs a photo or a clip before hosts see it; choice options may cover a category; the MC template); ADR-055 (§6: decoration items carry photos and need one before hosts see them); ADR-054 (§1, §4–5: menus show their dishes and offers in plain words; a menu needs a dish before hosts see it; menus can be pasted); ADR-053 (§6: a venue is chosen as space cards priced for the host's date; the grid stays behind "See all prices")
 
 ---
 
