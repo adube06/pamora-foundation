@@ -8,6 +8,8 @@
 
 **Amends:** ADR-037 §3 (channels and their order), §5 (quiet hours for sends made by hand), §6 (what "sent" means for a hand send), §7 (cost of hand sends)
 
+**Amended by:** ADR-058 (§2: "Send to all" works through the queue with one tap per guest, an opt-in Keep going in the app, and short breaks; the queue is in the app)
+
 **Builds on:** ADR-028 §5 (cards sent from the host's own device), ADR-039 (each guest's language), ADR-040 (the card image)
 
 ---

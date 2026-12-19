@@ -625,3 +625,15 @@ Integration settings managed by super admins.
 
 * Planning PRD 1.4.0 — FR-006 ready-made programme, editing items, names to announce, sharing.
 * Marketplace PRD 1.9.1 — FR-015 the event sheet carries the programme and, for those who run the day, the names.
+
+---
+
+## [2.36.0] — 2026-12-19
+
+### Added
+
+* ADR-058 — Sending the WhatsApp Queue in One Go: one button starts a run through the guided WhatsApp queue, with two taps per guest (Send in WhatsApp, then "Sent · next guest", which opens the next guest's chat); an opt-in "Keep going" in the app continues after a 3-second countdown; the run pauses for a short break after a set number of sends (Business Console: `messaging.guided_break_after`, `messaging.guided_break_minutes`); the Pamora app gets the full ADR-041 queue; a card's own WhatsApp button uses the occasion's template and records whether the card was sent. Pamora still never sends WhatsApp itself; automatic sending stays with ADR-037 Release B. Amends ADR-041 §2 and ADR-028 §5, each marked as amended.
+
+### Changed
+
+* Communication PRD 1.2.0 — FR-006 the guided WhatsApp queue, Send to all, Keep going, short breaks and a card's own WhatsApp button.

@@ -1,6 +1,6 @@
 # Communication Domain PRD
 
-**Version:** 1.1.0
+**Version:** 1.2.0
 
 **Status:** Approved
 
@@ -190,6 +190,8 @@ Users may enable or disable supported notification channels where applicable.
 ## FR-006 — Guest Messaging
 
 Committees send each guest their card, thank contributors and remind those who pledged — by SMS first, then WhatsApp with SMS fallback — using editable templates with placeholders, within quiet hours, a daily cap, opt-outs and message credits; every message is tracked in the Delivery Log ([ADR-037](../../06-decisions/ADR-037-guest-messaging-card-delivery.md)). Prices, allowances, caps and default templates are Business Console settings ([ADR-038](../../06-decisions/ADR-038-business-console.md)).
+
+Until a provider is connected, committees send from their own WhatsApp through a guided send queue ([ADR-041](../../06-decisions/ADR-041-guided-whatsapp-delivery.md)), on the web and in the app. **Send to all** works through it with one tap per guest: the member taps Send in WhatsApp, then *Sent · next guest* records the guest and opens the next chat. In the app, an opt-in *Keep going* does that after a 3-second countdown the member can stop. The run pauses for a short break after a set number of sends (Business Console: `messaging.guided_break_after`, `messaging.guided_break_minutes`). A card's own WhatsApp button goes through the same queue and records whether the card went ([ADR-058](../../06-decisions/ADR-058-sending-the-whatsapp-queue-in-one-go.md)). Pamora never sends WhatsApp itself.
 
 ---
 

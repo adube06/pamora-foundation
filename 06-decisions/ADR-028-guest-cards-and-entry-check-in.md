@@ -6,6 +6,8 @@
 
 **Domain(s):** People (with Occasion, Communication)
 
+**Amended by:** ADR-058 (§5: a card's own WhatsApp button sends the occasion's card message through the guided queue and records whether it went)
+
 ---
 
 # Context
